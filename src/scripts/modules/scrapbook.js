@@ -28,7 +28,7 @@ function renderScrapbookDots() {
   scrapbookDots.innerHTML = [0, 1, 2, 3]
     .map(
       (i) => `
-      <button type="button" aria-label="Go to page ${i + 1}" data-page="${i}" class="min-w-[28px] min-h-[28px] flex items-center justify-center cursor-pointer">
+      <button type="button" aria-label="Go to page ${i + 1}" data-page="${i}" class="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
         <span class="block rounded-full transition-all ${
           i === currentSpreadIndex ? "w-6 h-2 bg-rose-500" : "w-2 h-2 bg-white/30"
         }"></span>
@@ -66,20 +66,20 @@ export function renderScrapbookSpread() {
         </div>
 
         <div class="flex items-center justify-between pl-4">
-          <span class="px-2 py-0.5 bg-amber-100 text-neutral-900 font-mono text-[10px] rounded rotate-[-4deg] shadow">VOL. 01 • MEMORIES</span>
-          <span class="text-2xl sm:text-3xl drop-shadow">🍒</span>
+          <span class="px-2 py-0.5 bg-amber-200 text-neutral-900 font-mono text-[10px] font-bold rounded rotate-[-4deg] shadow">THE BESTIE EDITION</span>
+          <span class="text-2xl sm:text-3xl drop-shadow">🔥</span>
         </div>
 
         <div class="pl-4 my-1 flex flex-wrap items-center justify-center gap-1 z-20">
-          <span class="px-2 py-0.5 bg-rose-600 text-white font-black text-lg sm:text-2xl rotate-[-6deg] shadow">S</span>
+          <span class="px-2 py-0.5 bg-orange-500 text-white font-black text-lg sm:text-2xl rotate-[-6deg] shadow">S</span>
           <span class="px-2 py-0.5 bg-amber-200 text-neutral-900 font-editorial font-bold text-lg sm:text-2xl rotate-[4deg] shadow">c</span>
           <span class="px-2 py-0.5 bg-white text-neutral-900 font-black text-lg sm:text-2xl rotate-[-3deg] shadow">r</span>
-          <span class="px-2 py-0.5 bg-pink-500 text-white font-handwriting font-bold text-xl sm:text-3xl rotate-[5deg] shadow">a</span>
+          <span class="px-2 py-0.5 bg-sky-500 text-white font-handwriting font-bold text-xl sm:text-3xl rotate-[5deg] shadow">a</span>
           <span class="px-2 py-0.5 bg-neutral-900 text-amber-300 border border-amber-300/40 font-black text-lg sm:text-2xl rotate-[-4deg] shadow">p</span>
-          <span class="px-2 py-0.5 bg-rose-100 text-rose-800 font-editorial font-bold text-lg sm:text-2xl rotate-[3deg] shadow">b</span>
-          <span class="px-2 py-0.5 bg-orange-500 text-white font-black text-lg sm:text-2xl rotate-[-5deg] shadow">o</span>
+          <span class="px-2 py-0.5 bg-amber-100 text-orange-800 font-editorial font-bold text-lg sm:text-2xl rotate-[3deg] shadow">b</span>
+          <span class="px-2 py-0.5 bg-rose-500 text-white font-black text-lg sm:text-2xl rotate-[-5deg] shadow">o</span>
           <span class="px-2 py-0.5 bg-white text-neutral-900 font-black text-lg sm:text-2xl rotate-[6deg] shadow">o</span>
-          <span class="px-2 py-0.5 bg-rose-600 text-white font-black text-lg sm:text-2xl rotate-[-4deg] shadow">k</span>
+          <span class="px-2 py-0.5 bg-orange-600 text-white font-black text-lg sm:text-2xl rotate-[-4deg] shadow">k</span>
         </div>
 
         <div class="relative flex-1 pl-4 flex items-center justify-center">
@@ -89,8 +89,8 @@ export function renderScrapbookSpread() {
           <div class="w-28 sm:w-32 h-32 sm:h-36 bg-white p-1.5 shadow-lg rotate-6 -ml-4 mt-6 cursor-pointer swappable-photo" data-gallery-idx="2" title="Tap to replace photo">
             <img src="${PHOTO_GALLERY[2]}" alt="Scrapbook Cover Photo 2" class="w-full h-full object-cover grayscale" />
           </div>
-          <span class="absolute bottom-2 left-6 text-2xl sm:text-3xl rotate-[-12deg]">💋</span>
-          <span class="absolute top-2 right-2 px-2 py-1 bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider rotate-6 shadow">For ${safeName}</span>
+          <span class="absolute bottom-2 left-6 text-2xl sm:text-3xl rotate-[-12deg]">🤜🤛</span>
+          <span class="absolute top-2 right-2 px-2 py-1 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider rotate-6 shadow">FOR ${safeName}</span>
         </div>
 
         <div class="pl-4 text-center">
@@ -103,29 +103,29 @@ export function renderScrapbookSpread() {
       <div class="scrapbook-page-card mx-auto w-[min(350px,92vw)] md:w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] bg-[#fbf6ef] text-neutral-800 rounded-2xl overflow-hidden border-4 border-[#3a2c26] shadow-2xl">
         <div class="p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[390px]">
           <div class="flex justify-between items-center">
-            <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Chapter I</span>
-            <span class="text-xl">🎀</span>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-600">CORE MEMORIES</span>
+            <span class="text-xl">🌟</span>
           </div>
           <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="1" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[1]}" alt="First Spark" class="w-full h-36 sm:h-40 object-cover" />
-            <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">First Spark ✨</p>
+            <img src="${PHOTO_GALLERY[1]}" alt="Day One Energy" class="w-full h-36 sm:h-40 object-cover" />
+            <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">Day One Energy ✨</p>
           </div>
           <p class="font-handwriting text-lg sm:text-xl text-neutral-700 text-center leading-snug">
-            "Every single day with you feels like my favorite page in a love story."
+            "From random 2 AM rants to unstoppable laughing fits—life is 100x better with you as my bestie."
           </p>
         </div>
         ${renderSpiralSpine()}
         <div class="p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[390px] border-t-2 border-dashed md:border-t-0 border-neutral-300">
           <div class="flex justify-between items-center">
-            <span class="text-xl">🦋</span>
-            <span class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-bold">PURE MAGIC</span>
+            <span class="text-xl">⚡</span>
+            <span class="px-2 py-0.5 bg-amber-100 text-orange-800 rounded text-[10px] font-black tracking-wider">UNSTOPPABLE DUO</span>
           </div>
           <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="3" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[3]}" alt="Unforgettable" class="w-full h-36 sm:h-40 object-cover" />
-            <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">Unforgettable ❤️</p>
+            <img src="${PHOTO_GALLERY[3]}" alt="Partner in Crime" class="w-full h-36 sm:h-40 object-cover" />
+            <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">Partner in Crime 🤜🤛</p>
           </div>
           <div class="flex justify-center gap-2 text-lg">
-            <span>🌸</span><span>💌</span><span>✨</span>
+            <span>🎉</span><span>🙌</span><span>🔥</span>
           </div>
         </div>
       </div>
@@ -136,13 +136,13 @@ export function renderScrapbookSpread() {
         <div class="p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[390px]">
           <div class="w-20 h-20 sm:w-24 sm:h-24 gingham-pattern rounded-br-3xl absolute top-0 left-0 opacity-85"></div>
           <div class="relative z-10 text-right">
-            <span class="font-handwriting text-2xl font-bold text-rose-600">Sweet Moments</span>
+            <span class="font-handwriting text-2xl font-bold text-orange-600">CHAOS &amp; LAUGHS</span>
           </div>
           <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="5" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[5]}" alt="Always Smiling" class="w-full h-36 sm:h-40 object-cover" />
-            <p class="font-handwriting text-center text-lg mt-1">Always Smiling 😊</p>
+            <img src="${PHOTO_GALLERY[5]}" alt="Chaos and Laughs" class="w-full h-36 sm:h-40 object-cover" />
+            <p class="font-handwriting text-center text-lg mt-1">Pure Gold 🙌</p>
           </div>
-          <p class="relative z-10 text-xs text-neutral-500 text-center italic">Your laugh is my favorite sound in the universe.</p>
+          <p class="relative z-10 text-xs text-neutral-500 text-center italic">Zero filter, endless inside jokes, and iconic energy every single time.</p>
         </div>
         ${renderSpiralSpine()}
         <div class="p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[390px] border-t-2 border-dashed md:border-t-0 border-neutral-300">
@@ -151,10 +151,10 @@ export function renderScrapbookSpread() {
             <span>★</span><span>★</span><span>★</span>
           </div>
           <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="7" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[7]}" alt="Forever and Always" class="w-full h-36 sm:h-40 object-cover" />
-            <p class="font-handwriting text-center text-lg mt-1">Forever & Always 💕</p>
+            <img src="${PHOTO_GALLERY[7]}" alt="Bestie Forever" class="w-full h-36 sm:h-40 object-cover" />
+            <p class="font-handwriting text-center text-lg mt-1">Bestie Forever 💫</p>
           </div>
-          <span class="relative z-10 font-handwriting text-xl text-rose-600 font-bold">xoxo, Yours</span>
+          <span class="relative z-10 font-handwriting text-xl text-orange-600 font-bold">Always got your back 🤜🤛</span>
         </div>
       </div>
     `;
@@ -162,30 +162,30 @@ export function renderScrapbookSpread() {
     scrapbookStage.innerHTML = `
       <div class="scrapbook-page-card mx-auto w-[min(350px,92vw)] md:w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] bg-[#f7f2eb] text-neutral-800 rounded-2xl overflow-hidden border-4 border-[#3a2c26] shadow-2xl">
         <div class="p-4 sm:p-6 relative flex flex-col items-center justify-between min-h-[340px] sm:min-h-[390px]">
-          <span class="px-3 py-1 bg-neutral-900 text-white text-[10px] font-bold tracking-widest uppercase rounded-full">Our Soundtrack</span>
+          <span class="px-3 py-1 bg-neutral-900 text-white text-[10px] font-bold tracking-widest uppercase rounded-full text-center">SOUNDTRACK OF OUR FRIENDSHIP</span>
           <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-neutral-950 border-4 border-neutral-800 shadow-xl flex items-center justify-center vinyl-disc my-2">
             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-white/15 flex items-center justify-center">
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center">
                 <div class="w-3.5 h-3.5 rounded-full bg-white"></div>
               </div>
             </div>
           </div>
           <div class="px-3 py-1.5 rounded-xl bg-white shadow border border-neutral-200 text-center">
-            <p class="text-[11px] font-bold text-neutral-800">♪ Starboy — Our Vibe</p>
+            <p class="text-[11px] font-bold text-neutral-800">♪ Starboy — Bestie Anthem</p>
           </div>
         </div>
         ${renderSpiralSpine()}
         <div class="p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[390px] border-t-2 border-dashed md:border-t-0 border-neutral-300">
           <div class="flex justify-between items-center">
-            <span class="px-2.5 py-1 bg-rose-600 text-white font-black text-xs rotate-[-4deg] shadow">OUR STORY</span>
-            <span class="text-rose-500 text-xl">★</span>
+            <span class="px-2.5 py-1 bg-orange-500 text-white font-black text-xs rotate-[-4deg] shadow">HALL OF FAME</span>
+            <span class="text-orange-500 text-xl">★</span>
           </div>
           <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="9" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[9]}" alt="Happy Birthday" class="w-full h-36 sm:h-40 object-cover" />
+            <img src="${PHOTO_GALLERY[9]}" alt="Happy Birthday Bestie" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1">Happy Birthday ${safeName}!</p>
           </div>
           <div class="text-center">
-            <span class="px-3 py-1 bg-amber-300 text-neutral-900 font-black text-xs tracking-wider uppercase rounded shadow">LOVE YOU ENDLESSLY ❤️</span>
+            <span class="px-3 py-1 bg-amber-300 text-neutral-900 font-black text-xs tracking-wider uppercase rounded shadow">BESTIES FOR LIFE 🔥</span>
           </div>
         </div>
       </div>

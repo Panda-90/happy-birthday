@@ -125,7 +125,7 @@ export function startTheaterIntro() {
     setTimeout(() => {
       currentAgeDisplay.textContent = prevAge;
       countdownProgressBar.style.width = "100%";
-      candleHintText.textContent = `Tap ${prevAge} to light the candle 🕯️`;
+      candleHintText.textContent = `Tap ${prevAge} to ignite the birthday madness! 🔥`;
       candleHintText.classList.add("text-amber-300");
       candleState = "ready";
     }, 2150)
@@ -171,7 +171,7 @@ export function initTheaterCountdown() {
       happyBirthdayArc.classList.remove("hidden");
       cakeBadge.classList.remove("hidden");
       scrollDownPrompt.classList.remove("hidden");
-      candleHintText.textContent = `Happy ${formatOrdinal(APP_STATE.targetAge)} Birthday, ${APP_STATE.recipientName}! 🎉`;
+      candleHintText.textContent = `Happy ${formatOrdinal(APP_STATE.targetAge)} Birthday, ${APP_STATE.recipientName}! 🔥🎉`;
       spawnEmbers(90, true);
     }, 1850);
   });

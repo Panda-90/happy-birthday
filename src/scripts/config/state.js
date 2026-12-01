@@ -9,19 +9,28 @@ export const PHOTO_GALLERY = [
   "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.41.58%20PM%20(1).jpeg",
   "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.41.58%20PM%20(2).jpeg",
   "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.41.58%20PM%20(3).jpeg",
-  "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.43.31%20PM.jpeg"
+  "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.43.31%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.10%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.11%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.14%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.14%20AM%20(1).jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.15%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.15%20AM%20(1).jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.16%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.17%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.18%20AM.jpeg"
 ];
 
 export const APP_STATE = {
-  recipientName: "Sweety",
+  recipientName: "Bestie",
   targetAge: 23,
-  lockTitle: "A little surprise for Pipi",
-  chatName: "My love ❤️",
+  lockTitle: "A little birthday surprise for my Bestie 🎉",
+  chatName: "Bestie Forever 🙌",
   chatAvatar: "./assets/images/WhatsApp%20Image%202026-12-01%20at%2010.43.31%20PM.jpeg",
   chatMessages: [
-    "Happpyyyyy birthday love.",
-    "Ik not easy pr ek problem hogi to kya ye wala bilkul special banana chahta hu.",
-    "Thank you didi itni achi chiz ke liye pta h kal Bhi nhi buna"
+    "Happy Birthday Bestie!! 🎉🔥",
+    "Thanks for being my ultimate partner in crime, surviving all our chaotic plans, and making every hangout iconic.",
+    "Now go make the biggest wish—this year is officially yours! 🙌🥳"
   ]
 };
 
@@ -29,13 +38,13 @@ export const DEFAULT_SEED_WISHES = [
   {
     id: "seed-aayush",
     sender: "Aayush",
-    text: "Happy Birthday! Wishing you endless smiles, laughter, and the best year ahead 🎂✨",
+    text: "Happy Birthday legend!! Wishing you non-stop laughs, zero stress, and an epic year ahead 🎂🔥",
     createdAt: Date.now() - 3600000
   },
   {
     id: "seed-rishi",
     sender: "Rishi",
-    text: "Many many happy returns of the day! Stay blessed and keep shining always 🎉❤️",
+    text: "Many happy returns of the day! Keep bringing the best energy everywhere you go 🎉🙌",
     createdAt: Date.now() - 1800000
   }
 ];

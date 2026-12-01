@@ -73,10 +73,11 @@ export function initCustomizeDrawer() {
   bindModalBackdropClose(customizeModal);
 
   document.getElementById("saveCustomizeBtn")?.addEventListener("click", () => {
-    const newName = document.getElementById("inputRecipientName").value.trim() || "Sweety";
+    const newName = document.getElementById("inputRecipientName").value.trim() || "Bestie";
     const newAge = parseInt(document.getElementById("inputTargetAge").value, 10) || 23;
-    const newLockTitle = document.getElementById("inputLockTitle").value.trim() || "A little surprise for Pipi";
-    const newChatName = document.getElementById("inputChatName").value.trim() || "My love ❤️";
+    const newLockTitle =
+      document.getElementById("inputLockTitle").value.trim() || "A little birthday surprise for my Bestie 🎉";
+    const newChatName = document.getElementById("inputChatName").value.trim() || "Bestie Forever 🙌";
     const lines = document
       .getElementById("inputChatLines")
       .value.split("\n")

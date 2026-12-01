@@ -33,55 +33,66 @@
   transform: scale(1.04);
 }
 
-/* ================= SECTION 2: B&W TO COLOR RIBBON CAROUSEL ================= */
-.ribbon-card {
+/* ================= SECTION 2: 3D HORIZONTAL ROTATING CYLINDER ================= */
+.cylinder-viewport {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  cursor: grab;
+  overflow: visible;
+}
+
+.cylinder-viewport:active {
+  cursor: grabbing;
+}
+
+.cylinder-track {
+  transform-style: preserve-3d;
+  width: 0;
+  height: 0;
+}
+
+.cylinder-card {
   position: absolute;
-  width: 52px;
-  height: 66px;
+  left: 0;
+  top: 0;
+  width: 118px;
   background: #ffffff;
-  padding: 3px 3px 10px 3px;
-  border-radius: 5px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-  transform-origin: center center;
-  transition: filter 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  padding: 6px 6px 20px 6px;
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 3px 10px rgba(0, 0, 0, 0.08);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
   cursor: pointer;
+  user-select: none;
 }
 
 @media (min-width: 640px) {
-  .ribbon-card {
-    width: 68px;
-    height: 86px;
-    padding: 4px 4px 12px 4px;
+  .cylinder-card {
+    width: 148px;
+    padding: 8px 8px 24px 8px;
   }
 }
 
 @media (min-width: 1024px) {
-  .ribbon-card {
-    width: 82px;
-    height: 102px;
-    padding: 5px 5px 15px 5px;
+  .cylinder-card {
+    width: 174px;
+    padding: 9px 9px 28px 9px;
   }
 }
 
-.ribbon-card img {
+.cylinder-card img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 4.4;
   object-fit: cover;
-  border-radius: 2px;
-  filter: grayscale(100%) contrast(1.08);
-  transition: filter 0.4s ease;
+  border-radius: 4px;
   pointer-events: none;
+  display: block;
 }
 
-.ribbon-card:hover,
-.ribbon-card.color-active {
-  z-index: 50 !important;
-  box-shadow: 0 18px 36px rgba(255, 123, 41, 0.35), 0 8px 20px rgba(0, 0, 0, 0.22);
-}
-
-.ribbon-card:hover img,
-.ribbon-card.color-active img {
-  filter: grayscale(0%) contrast(1.04) saturate(1.18);
+.cylinder-card:hover {
+  box-shadow: 0 22px 44px rgba(255, 123, 41, 0.32), 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
 /* ================= SECTION 3: DRAGGABLE POLAROIDS & BUTTERFLIES ================= */

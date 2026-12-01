@@ -1,89 +1,241 @@
 import { PHOTO_GALLERY } from "../config/state.js";
+import { closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
 
-const RIBBON_SLOTS = [
-  { x: 4, y: 78, rot: -4 },
-  { x: 11, y: 78, rot: -2 },
-  { x: 18, y: 78, rot: 0 },
-  { x: 25, y: 77, rot: -3 },
-  { x: 32, y: 75, rot: -8 },
-  { x: 38, y: 70, rot: -18 },
-  { x: 44, y: 60, rot: -36 },
-  { x: 47, y: 46, rot: -68 },
-  { x: 46, y: 31, rot: -115 },
-  { x: 40, y: 20, rot: -165 },
-  { x: 33, y: 24, rot: 145 },
-  { x: 31, y: 39, rot: 95 },
-  { x: 35, y: 54, rot: 48 },
-  { x: 43, y: 65, rot: 22 },
-  { x: 52, y: 70, rot: 6 },
-  { x: 61, y: 70, rot: -4 },
-  { x: 70, y: 67, rot: -9 },
-  { x: 78, y: 62, rot: -13 },
-  { x: 86, y: 56, rot: -16 },
-  { x: 94, y: 49, rot: -18 }
+const CYLINDER_CAPTIONS = [
+  "Partner in Crime 🤜🤛",
+  "Day One 🌟",
+  "Chaos Buddy 🎉",
+  "Vibe Check ✨",
+  "Pure Gold 🙌",
+  "Legend 🔥",
+  "Iconic 🥳",
+  "Bestie Forever 💫"
 ];
 
-let ribbonTrack;
+let cylinderViewport;
+let cylinderTrack;
+let lightboxModal;
+let lightboxImg;
+let lightboxCaption;
+let lightboxCounter;
+
+let angleY = 0;
+let isDragging = false;
+let pointerStartX = 0;
+let pointerStartY = 0;
+let startAngle = 0;
+let pointerMoved = 0;
+let pressedCard = null;
+let lastFrameTime = 0;
+let rafId = null;
+
+let currentLightboxIdx = 0;
+let isLightboxOpen = false;
+let lastOpenedAt = 0;
+
+function getCylinderRadius() {
+  if (window.innerWidth < 640) return 175;
+  if (window.innerWidth < 1024) return 245;
+  return 315;
+}
+
+function getCylinderItems() {
+  return Array.from({ length: 8 }, (_, idx) => ({
+    img: PHOTO_GALLERY[idx % PHOTO_GALLERY.length],
+    caption: CYLINDER_CAPTIONS[idx]
+  }));
+}
+
+function applyTrackTransform() {
+  if (!cylinderTrack) return;
+  cylinderTrack.style.transform = `rotateY(${angleY}deg)`;
+}
+
+function renderLightboxSlide() {
+  const items = getCylinderItems();
+  const safeIdx = ((currentLightboxIdx % items.length) + items.length) % items.length;
+  currentLightboxIdx = safeIdx;
+  const current = items[safeIdx];
+
+  if (lightboxImg) {
+    lightboxImg.src = current.img;
+    lightboxImg.alt = current.caption;
+  }
+  if (lightboxCaption) {
+    lightboxCaption.textContent = current.caption;
+  }
+  if (lightboxCounter) {
+    lightboxCounter.textContent = `${safeIdx + 1} / ${items.length}`;
+  }
+}
+
+export function openBigScreenLightbox(index) {
+  const now = Date.now();
+  if (now - lastOpenedAt < 180) return;
+  lastOpenedAt = now;
+
+  currentLightboxIdx = index;
+  renderLightboxSlide();
+  isLightboxOpen = true;
+  openFlexModal(lightboxModal);
+}
+
+export function closeBigScreenLightbox() {
+  isLightboxOpen = false;
+  closeFlexModal(lightboxModal);
+}
+
+function stepLightbox(delta) {
+  currentLightboxIdx += delta;
+  renderLightboxSlide();
+}
+
+function animateCylinder(timestamp) {
+  if (!lastFrameTime) lastFrameTime = timestamp;
+  const dt = Math.min(50, timestamp - lastFrameTime);
+  lastFrameTime = timestamp;
+
+  if (!isDragging && !isLightboxOpen) {
+    angleY -= dt * 0.012;
+    applyTrackTransform();
+  }
+
+  rafId = requestAnimationFrame(animateCylinder);
+}
 
 export function buildRibbonCarousel() {
-  if (!ribbonTrack) return;
-  ribbonTrack.innerHTML = "";
-  const isMobile = window.innerWidth < 640;
-  const offsetX = isMobile ? 26 : 38;
-  const offsetY = isMobile ? 33 : 48;
+  if (!cylinderTrack) return;
+  cylinderTrack.innerHTML = "";
+  const radius = getCylinderRadius();
+  const items = getCylinderItems();
 
-  RIBBON_SLOTS.forEach((slot, idx) => {
+  items.forEach((item, idx) => {
     const card = document.createElement("div");
-    card.className = "ribbon-card";
-    card.style.left = `calc(${slot.x}% - ${offsetX}px)`;
-    card.style.top = `calc(${slot.y}% - ${offsetY}px)`;
-    card.style.transform = `rotate(${slot.rot}deg)`;
-    card.style.zIndex = 10 + idx;
+    card.className = "cylinder-card";
+    card.dataset.index = String(idx);
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `Open memory ${idx + 1}: ${item.caption}`);
+    card.style.transform = `translate(-50%, -50%) rotateY(${idx * 45}deg) translateZ(${radius}px)`;
 
-    const img = document.createElement("img");
-    img.src = PHOTO_GALLERY[idx % PHOTO_GALLERY.length];
-    img.alt = `Memory ${idx + 1}`;
-    img.loading = "lazy";
-    img.onerror = function () {
-      this.src = `https://placehold.co/200x240/e5e5e5/525252?text=Memory+${idx + 1}`;
-    };
+    card.innerHTML = `
+      <img src="${item.img}" alt="${escapeHtml(item.caption)}" loading="lazy" onerror="this.src='https://placehold.co/300x340/e5e5e5/525252?text=Bestie+${idx + 1}'" />
+      <p class="font-handwriting text-center text-sm sm:text-base text-neutral-800 mt-1.5 leading-none truncate">${escapeHtml(item.caption)}</p>
+    `;
 
-    card.addEventListener("mouseenter", () => {
-      if (!card.classList.contains("color-active")) {
-        card.style.transform = "rotate(0deg) scale(1.42) translateY(-12px)";
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBigScreenLightbox(idx);
       }
     });
-    card.addEventListener("mouseleave", () => {
-      if (!card.classList.contains("color-active")) {
-        card.style.transform = `rotate(${slot.rot}deg) scale(1)`;
-      }
-    });
-    card.addEventListener("click", () => {
-      const active = card.classList.toggle("color-active");
-      card.style.transform = active
-        ? "rotate(0deg) scale(1.38) translateY(-10px)"
-        : `rotate(${slot.rot}deg) scale(1)`;
-    });
 
-    card.appendChild(img);
-    ribbonTrack.appendChild(card);
+    cylinderTrack.appendChild(card);
   });
+
+  applyTrackTransform();
+  if (isLightboxOpen) {
+    renderLightboxSlide();
+  }
 }
 
 export function initRibbonCarousel() {
-  ribbonTrack = document.getElementById("ribbonTrack");
+  cylinderViewport = document.getElementById("cylinderViewport");
+  cylinderTrack = document.getElementById("cylinderTrack");
+  lightboxModal = document.getElementById("bigScreenLightbox");
+  lightboxImg = document.getElementById("lightboxImg");
+  lightboxCaption = document.getElementById("lightboxCaption");
+  lightboxCounter = document.getElementById("lightboxCounter");
+
   buildRibbonCarousel();
 
-  // Touch-scrubbing across ribbon cards on mobile
-  ribbonTrack?.addEventListener(
-    "touchmove",
+  if (rafId) cancelAnimationFrame(rafId);
+  lastFrameTime = 0;
+  rafId = requestAnimationFrame(animateCylinder);
+
+  cylinderViewport?.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    pointerMoved = 0;
+    pointerStartX = e.clientX;
+    pointerStartY = e.clientY;
+    startAngle = angleY;
+    pressedCard = e.target.closest(".cylinder-card");
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - pointerStartX;
+    const dy = e.clientY - pointerStartY;
+    pointerMoved = Math.max(pointerMoved, Math.hypot(dx, dy));
+    if (pointerMoved >= 4) {
+      angleY = startAngle + dx * 0.35;
+      applyTrackTransform();
+    }
+  });
+
+  const finishDrag = (e) => {
+    if (!isDragging) return;
+    const totalMoved = Math.max(
+      pointerMoved,
+      Math.hypot((e.clientX ?? pointerStartX) - pointerStartX, (e.clientY ?? pointerStartY) - pointerStartY)
+    );
+    const targetCard = pressedCard || e.target?.closest?.(".cylinder-card");
+    isDragging = false;
+    pressedCard = null;
+
+    if (totalMoved < 8 && targetCard) {
+      openBigScreenLightbox(Number(targetCard.dataset.index));
+    }
+  };
+
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", () => {
+    isDragging = false;
+    pressedCard = null;
+  });
+
+  document.getElementById("closeBigLightboxBtn")?.addEventListener("click", closeBigScreenLightbox);
+  document.getElementById("prevLightboxBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepLightbox(-1);
+  });
+  document.getElementById("nextLightboxBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepLightbox(1);
+  });
+
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal || e.target.id === "lightboxStage") {
+      closeBigScreenLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!isLightboxOpen) return;
+    if (e.key === "Escape") closeBigScreenLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  let lbSwipeStartX = 0;
+  let lbSwipeStartY = 0;
+  lightboxModal?.addEventListener(
+    "touchstart",
     (e) => {
-      const touch = e.touches[0];
-      const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
-      const card = targetEl?.closest(".ribbon-card");
-      if (card && !card.classList.contains("color-active")) {
-        card.classList.add("color-active");
-        card.style.transform = "rotate(0deg) scale(1.32) translateY(-8px)";
+      lbSwipeStartX = e.touches[0].clientX;
+      lbSwipeStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  lightboxModal?.addEventListener(
+    "touchend",
+    (e) => {
+      if (!isLightboxOpen) return;
+      const dx = e.changedTouches[0].clientX - lbSwipeStartX;
+      const dy = e.changedTouches[0].clientY - lbSwipeStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        stepLightbox(dx < 0 ? 1 : -1);
       }
     },
     { passive: true }

@@ -55,17 +55,17 @@ export function buildSpaceUniverse() {
   const scaleFactor = maxRadius / 260;
 
   const SPACE_NODES = [
-    { x: -240, y: -120, z: 120, ry: 18, label: "Cutie 🥰", img: PHOTO_GALLERY[0] },
-    { x: 220, y: -140, z: 80, ry: -20, label: "Lovie 💕", img: PHOTO_GALLERY[1] },
-    { x: 0, y: -10, z: 200, ry: 0, label: "My Favorite ❤️", img: PHOTO_GALLERY[2] },
-    { x: -255, y: 110, z: 40, ry: 24, label: "Pretty ✨", img: PHOTO_GALLERY[3] },
-    { x: 245, y: 120, z: 140, ry: -22, label: "Dream Girl 🌷", img: PHOTO_GALLERY[4] },
-    { x: -95, y: 145, z: -60, ry: 10, label: "Sunshine 😊", img: PHOTO_GALLERY[5] },
-    { x: 110, y: -165, z: -90, ry: -12, label: "Hottie 🔥", img: PHOTO_GALLERY[6] },
-    { x: -140, y: -170, z: -40, ry: 14, label: "Beautiful 🌸", img: PHOTO_GALLERY[7] },
-    { x: 15, y: 175, z: 75, ry: -6, label: "Pure Magic 💫", img: PHOTO_GALLERY[8] },
-    { x: -185, y: 5, z: -110, ry: 26, label: "Forever 💛", img: PHOTO_GALLERY[9] },
-    { x: 185, y: -10, z: -100, ry: -26, label: "My World 🌍", img: PHOTO_GALLERY[10] }
+    { x: -240, y: -120, z: 120, ry: 18, label: "Partner in Crime 🤜🤛", img: PHOTO_GALLERY[0] },
+    { x: 220, y: -140, z: 80, ry: -20, label: "Day One 🌟", img: PHOTO_GALLERY[1] },
+    { x: 0, y: -10, z: 200, ry: 0, label: "Iconic 🥳", img: PHOTO_GALLERY[2] },
+    { x: -255, y: 110, z: 40, ry: 24, label: "Chaos Buddy 🎉", img: PHOTO_GALLERY[3] },
+    { x: 245, y: 120, z: 140, ry: -22, label: "Vibe Check ✨", img: PHOTO_GALLERY[4] },
+    { x: -95, y: 145, z: -60, ry: 10, label: "Pure Gold 🙌", img: PHOTO_GALLERY[5] },
+    { x: 110, y: -165, z: -90, ry: -12, label: "Legend 🔥", img: PHOTO_GALLERY[6] },
+    { x: -140, y: -170, z: -40, ry: 14, label: "Bestie Forever 💫", img: PHOTO_GALLERY[7] },
+    { x: 15, y: 175, z: 75, ry: -6, label: "Core Memory ⚡", img: PHOTO_GALLERY[8] },
+    { x: -185, y: 5, z: -110, ry: 26, label: "Ride or Die 🚀", img: PHOTO_GALLERY[9] },
+    { x: 185, y: -10, z: -100, ry: -26, label: "Unstoppable Squad 💥", img: PHOTO_GALLERY[10] }
   ];
 
   const halfW = window.innerWidth < 640 ? 48 : 68;

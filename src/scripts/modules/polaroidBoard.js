@@ -15,24 +15,24 @@ function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-        { caption: "Cutie 🥰", x: 5, y: 4, rot: -6, img: PHOTO_GALLERY[0] },
-        { caption: "Lovie 💕", x: 54, y: 5, rot: 5, img: PHOTO_GALLERY[2] },
-        { caption: "Pretty ✨", x: 6, y: 28, rot: 4, img: PHOTO_GALLERY[5] },
-        { caption: "Dream Girl 🌷", x: 53, y: 29, rot: -5, img: PHOTO_GALLERY[6] },
-        { caption: "Sunshine 😊", x: 5, y: 52, rot: -4, img: PHOTO_GALLERY[1] },
-        { caption: "Hottie 🔥", x: 54, y: 53, rot: 6, img: PHOTO_GALLERY[7] },
-        { caption: "Beautiful 🌸", x: 6, y: 75, rot: 5, img: PHOTO_GALLERY[8] },
-        { caption: "My Love ❤️", x: 53, y: 76, rot: -4, img: PHOTO_GALLERY[9] }
+        { caption: "Partner in Crime 🤜🤛", x: 5, y: 4, rot: -6, img: PHOTO_GALLERY[0] },
+        { caption: "Day One 🌟", x: 54, y: 5, rot: 5, img: PHOTO_GALLERY[2] },
+        { caption: "Chaos Buddy 🎉", x: 6, y: 28, rot: 4, img: PHOTO_GALLERY[5] },
+        { caption: "Vibe Check ✨", x: 53, y: 29, rot: -5, img: PHOTO_GALLERY[6] },
+        { caption: "Pure Gold 🙌", x: 5, y: 52, rot: -4, img: PHOTO_GALLERY[1] },
+        { caption: "Legend 🔥", x: 54, y: 53, rot: 6, img: PHOTO_GALLERY[7] },
+        { caption: "Iconic 🥳", x: 6, y: 75, rot: 5, img: PHOTO_GALLERY[8] },
+        { caption: "Bestie Forever 💫", x: 53, y: 76, rot: -4, img: PHOTO_GALLERY[9] }
       ]
     : [
-        { caption: "Cutie 🥰", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[0] },
-        { caption: "Lovie 💕", x: 31, y: 8, rot: 4, img: PHOTO_GALLERY[2] },
-        { caption: "Pretty ✨", x: 53, y: 10, rot: -5, img: PHOTO_GALLERY[5] },
-        { caption: "Dream Girl 🌷", x: 75, y: 12, rot: 6, img: PHOTO_GALLERY[6] },
-        { caption: "Sunshine 😊", x: 8, y: 52, rot: 5, img: PHOTO_GALLERY[1] },
-        { caption: "Hottie 🔥", x: 28, y: 55, rot: -6, img: PHOTO_GALLERY[7] },
-        { caption: "Beautiful 🌸", x: 50, y: 52, rot: 4, img: PHOTO_GALLERY[8] },
-        { caption: "My Love ❤️", x: 73, y: 51, rot: -5, img: PHOTO_GALLERY[9] }
+        { caption: "Partner in Crime 🤜🤛", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[0] },
+        { caption: "Day One 🌟", x: 31, y: 8, rot: 4, img: PHOTO_GALLERY[2] },
+        { caption: "Chaos Buddy 🎉", x: 53, y: 10, rot: -5, img: PHOTO_GALLERY[5] },
+        { caption: "Vibe Check ✨", x: 75, y: 12, rot: 6, img: PHOTO_GALLERY[6] },
+        { caption: "Pure Gold 🙌", x: 8, y: 52, rot: 5, img: PHOTO_GALLERY[1] },
+        { caption: "Legend 🔥", x: 28, y: 55, rot: -6, img: PHOTO_GALLERY[7] },
+        { caption: "Iconic 🥳", x: 50, y: 52, rot: 4, img: PHOTO_GALLERY[8] },
+        { caption: "Bestie Forever 💫", x: 73, y: 51, rot: -5, img: PHOTO_GALLERY[9] }
       ];
 }
 
@@ -50,9 +50,9 @@ export function buildPolaroidBoard() {
     card.style.zIndex = 10 + index;
 
     card.innerHTML = `
-      <span class="absolute -top-2.5 -right-2.5 text-base sm:text-lg drop-shadow pointer-events-none">❤️</span>
+      <span class="absolute -top-2.5 -right-2.5 text-base sm:text-lg drop-shadow pointer-events-none">⚡</span>
       <div class="w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-neutral-100 pointer-events-none">
-        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/fde68a/78350f?text=Sweet+Memory'" />
+        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/fde68a/78350f?text=Bestie+Memory'" />
       </div>
       <p class="font-handwriting text-center text-base sm:text-xl text-neutral-800 mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
     `;

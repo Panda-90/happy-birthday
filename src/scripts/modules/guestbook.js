@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-import { DEFAULT_SEED_WISHES, addLocalVisitorWish, setVisitorWishes } from "../config/state.js";
+import { DEFAULT_SEED_WISHES, addLocalVisitorWish, getVisitorWishes, setVisitorWishes } from "../config/state.js";
 import {
   isIphoneChatVisible,
   openIphoneChat,
@@ -11,9 +11,40 @@ import {
 } from "./iphoneSurprise.js";
 import { spawnEmbers } from "./theaterCountdown.js";
 
+const LOCAL_STORAGE_KEY = "bestie_birthday_guestbook_wishes_v1";
+
 let db = null;
 let currentUser = null;
-const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-sweety-guestbook";
+const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-bestie-guestbook";
+
+function loadPersistedLocalWishes() {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return [...DEFAULT_SEED_WISHES];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.length) return [...DEFAULT_SEED_WISHES];
+
+    const seen = new Set();
+    const merged = [];
+    [...DEFAULT_SEED_WISHES, ...parsed].forEach((item) => {
+      if (item && item.sender && item.text && !seen.has(item.id)) {
+        seen.add(item.id);
+        merged.push(item);
+      }
+    });
+    return merged;
+  } catch {
+    return [...DEFAULT_SEED_WISHES];
+  }
+}
+
+function savePersistedLocalWishes(wishes) {
+  try {
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(wishes));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
 
 async function handleNewVisitorWish(senderRaw, textRaw) {
   const sender = senderRaw.trim();
@@ -27,6 +58,7 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
   };
 
   addLocalVisitorWish({ id: `local-${Date.now()}`, ...newWish });
+  savePersistedLocalWishes(getVisitorWishes());
   renderLockScreenVisitorPreviews();
   openIphoneChat({ animated: false });
   spawnEmbers(35, true);
@@ -48,6 +80,8 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
 }
 
 export async function initGuestbook() {
+  setVisitorWishes(loadPersistedLocalWishes());
+
   const sideGuestbookForm = document.getElementById("sideGuestbookForm");
   sideGuestbookForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -105,7 +139,9 @@ export async function initGuestbook() {
           }
         });
 
-        setVisitorWishes([...DEFAULT_SEED_WISHES, ...cloudWishes]);
+        const merged = [...DEFAULT_SEED_WISHES, ...cloudWishes];
+        setVisitorWishes(merged);
+        savePersistedLocalWishes(merged);
         renderLockScreenVisitorPreviews();
         if (isIphoneChatVisible()) {
           renderFullChatWithVisitors();
