@@ -1,0 +1,10 @@
+{
+  "name": "happy-birthday-sweety-interactive-surprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 6-section birthday surprise web application",
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "serve": "npx serve ."
+  }
+}

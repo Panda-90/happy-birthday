@@ -1,0 +1,48 @@
+:root {
+  --accent-orange: #ff7b29;
+  --gold-bubble-start: #f6b94c;
+  --gold-bubble-end: #e39232;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #050505;
+  color: #ffffff;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+}
+
+.font-handwriting {
+  font-family: "Caveat", cursive;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
