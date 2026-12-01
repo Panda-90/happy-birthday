@@ -90,10 +90,14 @@ export function initCustomizeDrawer() {
     APP_STATE.chatName = newChatName;
     if (lines.length > 0) APP_STATE.chatMessages = lines;
 
-    document.getElementById("heroRecipientName").textContent = APP_STATE.recipientName;
-    document.getElementById("cardRecipientSpan").textContent = APP_STATE.recipientName;
-    document.getElementById("lockNotifTitle").textContent = APP_STATE.lockTitle;
-    document.getElementById("chatContactName").textContent = APP_STATE.chatName;
+    const heroEl = document.getElementById("heroRecipientName");
+    if (heroEl) heroEl.textContent = APP_STATE.recipientName;
+    const cardRecipientEl = document.getElementById("cardRecipientSpan");
+    if (cardRecipientEl) cardRecipientEl.textContent = APP_STATE.recipientName;
+    const lockTitleEl = document.getElementById("lockNotifTitle");
+    if (lockTitleEl) lockTitleEl.textContent = APP_STATE.lockTitle;
+    const chatNameEl = document.getElementById("chatContactName");
+    if (chatNameEl) chatNameEl.textContent = APP_STATE.chatName;
 
     renderScrapbookSpread();
     startTheaterIntro();

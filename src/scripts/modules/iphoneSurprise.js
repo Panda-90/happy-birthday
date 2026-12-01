@@ -188,8 +188,9 @@ export function initIphoneSurprise() {
 
   document.getElementById("replayChatBtn")?.addEventListener("click", playChatSequence);
 
-  document.getElementById("openChatFromCardBtn")?.addEventListener("click", () => {
+  document.getElementById("openWishComposerBtn")?.addEventListener("click", () => {
     openIphoneChat({ animated: false });
+    setTimeout(() => document.getElementById("iphoneSenderNameInput")?.focus(), 60);
   });
 
   renderLockScreenVisitorPreviews();

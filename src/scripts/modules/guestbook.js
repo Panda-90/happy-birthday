@@ -82,15 +82,6 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
 export async function initGuestbook() {
   setVisitorWishes(loadPersistedLocalWishes());
 
-  const sideGuestbookForm = document.getElementById("sideGuestbookForm");
-  sideGuestbookForm?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById("sideVisitorName");
-    const msgInput = document.getElementById("sideVisitorMessage");
-    await handleNewVisitorWish(nameInput.value, msgInput.value);
-    msgInput.value = "";
-  });
-
   const customChatForm = document.getElementById("customChatForm");
   customChatForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
