@@ -83,11 +83,11 @@ export function renderScrapbookSpread() {
         </div>
 
         <div class="relative flex-1 pl-4 flex items-center justify-center">
-          <div class="w-28 sm:w-32 h-32 sm:h-36 bg-white p-1.5 shadow-lg -rotate-6 cursor-pointer swappable-photo" data-gallery-idx="0" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[0]}" alt="Scrapbook Cover Photo 1" class="w-full h-full object-cover grayscale" />
+          <div class="w-28 sm:w-32 h-32 sm:h-36 bg-white p-1.5 shadow-lg -rotate-6 cursor-pointer swappable-photo" data-gallery-idx="16" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[16]}" alt="Scrapbook Cover Photo 1" class="w-full h-full object-cover grayscale" />
           </div>
-          <div class="w-28 sm:w-32 h-32 sm:h-36 bg-white p-1.5 shadow-lg rotate-6 -ml-4 mt-6 cursor-pointer swappable-photo" data-gallery-idx="2" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[2]}" alt="Scrapbook Cover Photo 2" class="w-full h-full object-cover grayscale" />
+          <div class="w-28 sm:w-32 h-32 sm:h-36 bg-white p-1.5 shadow-lg rotate-6 -ml-4 mt-6 cursor-pointer swappable-photo" data-gallery-idx="17" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[17]}" alt="Scrapbook Cover Photo 2" class="w-full h-full object-cover grayscale" />
           </div>
           <span class="absolute bottom-2 left-6 text-2xl sm:text-3xl rotate-[-12deg]">🤜🤛</span>
           <span class="absolute top-2 right-2 px-2 py-1 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider rotate-6 shadow">FOR ${safeName}</span>
@@ -106,8 +106,8 @@ export function renderScrapbookSpread() {
             <span class="text-xs font-black uppercase tracking-widest text-orange-600">CORE MEMORIES</span>
             <span class="text-xl">🌟</span>
           </div>
-          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="1" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[1]}" alt="Day One Energy" class="w-full h-36 sm:h-40 object-cover" />
+          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="18" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[18]}" alt="Day One Energy" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">Day One Energy ✨</p>
           </div>
           <p class="font-handwriting text-lg sm:text-xl text-neutral-700 text-center leading-snug">
@@ -120,8 +120,8 @@ export function renderScrapbookSpread() {
             <span class="text-xl">⚡</span>
             <span class="px-2 py-0.5 bg-amber-100 text-orange-800 rounded text-[10px] font-black tracking-wider">UNSTOPPABLE DUO</span>
           </div>
-          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="3" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[3]}" alt="Partner in Crime" class="w-full h-36 sm:h-40 object-cover" />
+          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="19" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[19]}" alt="Partner in Crime" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1 text-neutral-700">Partner in Crime 🤜🤛</p>
           </div>
           <div class="flex justify-center gap-2 text-lg">
@@ -138,8 +138,8 @@ export function renderScrapbookSpread() {
           <div class="relative z-10 text-right">
             <span class="font-handwriting text-2xl font-bold text-orange-600">CHAOS &amp; LAUGHS</span>
           </div>
-          <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="5" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[5]}" alt="Chaos and Laughs" class="w-full h-36 sm:h-40 object-cover" />
+          <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="0" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[0]}" alt="Chaos and Laughs" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1">Pure Gold 🙌</p>
           </div>
           <p class="relative z-10 text-xs text-neutral-500 text-center italic">Zero filter, endless inside jokes, and iconic energy every single time.</p>
@@ -150,8 +150,8 @@ export function renderScrapbookSpread() {
           <div class="relative z-10 flex items-center gap-1 text-amber-400 text-lg">
             <span>★</span><span>★</span><span>★</span>
           </div>
-          <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="7" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[7]}" alt="Bestie Forever" class="w-full h-36 sm:h-40 object-cover" />
+          <div class="relative z-10 mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md -rotate-2 cursor-pointer swappable-photo" data-gallery-idx="2" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[2]}" alt="Bestie Forever" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1">Bestie Forever 💫</p>
           </div>
           <span class="relative z-10 font-handwriting text-xl text-orange-600 font-bold">Always got your back 🤜🤛</span>
@@ -180,8 +180,8 @@ export function renderScrapbookSpread() {
             <span class="px-2.5 py-1 bg-orange-500 text-white font-black text-xs rotate-[-4deg] shadow">HALL OF FAME</span>
             <span class="text-orange-500 text-xl">★</span>
           </div>
-          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="9" title="Tap to replace photo">
-            <img src="${PHOTO_GALLERY[9]}" alt="Happy Birthday Bestie" class="w-full h-36 sm:h-40 object-cover" />
+          <div class="mx-auto w-40 sm:w-44 bg-white p-2 pb-5 shadow-md rotate-2 cursor-pointer swappable-photo" data-gallery-idx="4" title="Tap to replace photo">
+            <img src="${PHOTO_GALLERY[4]}" alt="Happy Birthday Bestie" class="w-full h-36 sm:h-40 object-cover" />
             <p class="font-handwriting text-center text-lg mt-1">Happy Birthday ${safeName}!</p>
           </div>
           <div class="text-center">

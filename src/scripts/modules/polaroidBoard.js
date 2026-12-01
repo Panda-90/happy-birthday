@@ -15,24 +15,24 @@ function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-        { caption: "Partner in Crime 🤜🤛", x: 5, y: 4, rot: -6, img: PHOTO_GALLERY[0] },
-        { caption: "Day One 🌟", x: 54, y: 5, rot: 5, img: PHOTO_GALLERY[2] },
-        { caption: "Chaos Buddy 🎉", x: 6, y: 28, rot: 4, img: PHOTO_GALLERY[5] },
-        { caption: "Vibe Check ✨", x: 53, y: 29, rot: -5, img: PHOTO_GALLERY[6] },
-        { caption: "Pure Gold 🙌", x: 5, y: 52, rot: -4, img: PHOTO_GALLERY[1] },
-        { caption: "Legend 🔥", x: 54, y: 53, rot: 6, img: PHOTO_GALLERY[7] },
-        { caption: "Iconic 🥳", x: 6, y: 75, rot: 5, img: PHOTO_GALLERY[8] },
-        { caption: "Bestie Forever 💫", x: 53, y: 76, rot: -4, img: PHOTO_GALLERY[9] }
+        { caption: "Partner in Crime 🤜🤛", x: 5, y: 4, rot: -6, img: PHOTO_GALLERY[8] },
+        { caption: "Day One 🌟", x: 54, y: 5, rot: 5, img: PHOTO_GALLERY[9] },
+        { caption: "Chaos Buddy 🎉", x: 6, y: 28, rot: 4, img: PHOTO_GALLERY[10] },
+        { caption: "Vibe Check ✨", x: 53, y: 29, rot: -5, img: PHOTO_GALLERY[11] },
+        { caption: "Pure Gold 🙌", x: 5, y: 52, rot: -4, img: PHOTO_GALLERY[12] },
+        { caption: "Legend 🔥", x: 54, y: 53, rot: 6, img: PHOTO_GALLERY[13] },
+        { caption: "Iconic 🥳", x: 6, y: 75, rot: 5, img: PHOTO_GALLERY[14] },
+        { caption: "Bestie Forever 💫", x: 53, y: 76, rot: -4, img: PHOTO_GALLERY[15] }
       ]
     : [
-        { caption: "Partner in Crime 🤜🤛", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[0] },
-        { caption: "Day One 🌟", x: 31, y: 8, rot: 4, img: PHOTO_GALLERY[2] },
-        { caption: "Chaos Buddy 🎉", x: 53, y: 10, rot: -5, img: PHOTO_GALLERY[5] },
-        { caption: "Vibe Check ✨", x: 75, y: 12, rot: 6, img: PHOTO_GALLERY[6] },
-        { caption: "Pure Gold 🙌", x: 8, y: 52, rot: 5, img: PHOTO_GALLERY[1] },
-        { caption: "Legend 🔥", x: 28, y: 55, rot: -6, img: PHOTO_GALLERY[7] },
-        { caption: "Iconic 🥳", x: 50, y: 52, rot: 4, img: PHOTO_GALLERY[8] },
-        { caption: "Bestie Forever 💫", x: 73, y: 51, rot: -5, img: PHOTO_GALLERY[9] }
+        { caption: "Partner in Crime 🤜🤛", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[8] },
+        { caption: "Day One 🌟", x: 31, y: 8, rot: 4, img: PHOTO_GALLERY[9] },
+        { caption: "Chaos Buddy 🎉", x: 53, y: 10, rot: -5, img: PHOTO_GALLERY[10] },
+        { caption: "Vibe Check ✨", x: 75, y: 12, rot: 6, img: PHOTO_GALLERY[11] },
+        { caption: "Pure Gold 🙌", x: 8, y: 52, rot: 5, img: PHOTO_GALLERY[12] },
+        { caption: "Legend 🔥", x: 28, y: 55, rot: -6, img: PHOTO_GALLERY[13] },
+        { caption: "Iconic 🥳", x: 50, y: 52, rot: 4, img: PHOTO_GALLERY[14] },
+        { caption: "Bestie Forever 💫", x: 73, y: 51, rot: -5, img: PHOTO_GALLERY[15] }
       ];
 }
 
