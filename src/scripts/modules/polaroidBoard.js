@@ -15,14 +15,14 @@ function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-        { caption: "Partner in Crime 🤜🤛", x: 5, y: 4, rot: -6, img: PHOTO_GALLERY[8] },
-        { caption: "Day One 🌟", x: 54, y: 5, rot: 5, img: PHOTO_GALLERY[9] },
-        { caption: "Chaos Buddy 🎉", x: 6, y: 28, rot: 4, img: PHOTO_GALLERY[10] },
-        { caption: "Vibe Check ✨", x: 53, y: 29, rot: -5, img: PHOTO_GALLERY[11] },
-        { caption: "Pure Gold 🙌", x: 5, y: 52, rot: -4, img: PHOTO_GALLERY[12] },
-        { caption: "Legend 🔥", x: 54, y: 53, rot: 6, img: PHOTO_GALLERY[13] },
-        { caption: "Iconic 🥳", x: 6, y: 75, rot: 5, img: PHOTO_GALLERY[14] },
-        { caption: "Bestie Forever 💫", x: 53, y: 76, rot: -4, img: PHOTO_GALLERY[15] }
+        { caption: "Partner in Crime 🤜🤛", x: 5, y: 3, rot: -6, img: PHOTO_GALLERY[8] },
+        { caption: "Day One 🌟", x: 54, y: 4, rot: 5, img: PHOTO_GALLERY[9] },
+        { caption: "Chaos Buddy 🎉", x: 6, y: 26, rot: 4, img: PHOTO_GALLERY[10] },
+        { caption: "Vibe Check ✨", x: 53, y: 27, rot: -5, img: PHOTO_GALLERY[11] },
+        { caption: "Pure Gold 🙌", x: 5, y: 49, rot: -4, img: PHOTO_GALLERY[12] },
+        { caption: "Legend 🔥", x: 54, y: 50, rot: 6, img: PHOTO_GALLERY[13] },
+        { caption: "Iconic 🥳", x: 6, y: 71, rot: 5, img: PHOTO_GALLERY[14] },
+        { caption: "Bestie Forever 💫", x: 53, y: 72, rot: -4, img: PHOTO_GALLERY[15] }
       ]
     : [
         { caption: "Partner in Crime 🤜🤛", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[8] },

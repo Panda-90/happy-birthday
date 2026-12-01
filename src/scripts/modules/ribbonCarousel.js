@@ -21,6 +21,7 @@ let lightboxCounter;
 
 let angleY = 0;
 let isDragging = false;
+let isHoverPaused = false;
 let pointerStartX = 0;
 let pointerStartY = 0;
 let startAngle = 0;
@@ -95,7 +96,7 @@ function animateCylinder(timestamp) {
   const dt = Math.min(50, timestamp - lastFrameTime);
   lastFrameTime = timestamp;
 
-  if (!isDragging && !isLightboxOpen) {
+  if (!isDragging && !isHoverPaused && !isLightboxOpen) {
     angleY -= dt * 0.012;
     applyTrackTransform();
   }
@@ -152,6 +153,26 @@ export function initRibbonCarousel() {
   if (rafId) cancelAnimationFrame(rafId);
   lastFrameTime = 0;
   rafId = requestAnimationFrame(animateCylinder);
+
+  cylinderViewport?.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") isHoverPaused = true;
+  });
+
+  cylinderViewport?.addEventListener("pointerleave", () => {
+    isHoverPaused = false;
+  });
+
+  cylinderViewport?.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+        e.preventDefault();
+        angleY -= e.deltaX * 0.18;
+        applyTrackTransform();
+      }
+    },
+    { passive: false }
+  );
 
   cylinderViewport?.addEventListener("pointerdown", (e) => {
     isDragging = true;

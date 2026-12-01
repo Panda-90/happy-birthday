@@ -132,6 +132,22 @@ export function initSpaceUniverse() {
     isOrbitDragging = false;
   });
 
+  window.addEventListener("pointercancel", () => {
+    isOrbitDragging = false;
+  });
+
+  spaceViewport?.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+        e.preventDefault();
+        rotY = Math.max(-50, Math.min(50, rotY + e.deltaX * 0.15));
+        updateSpaceTransform();
+      }
+    },
+    { passive: false }
+  );
+
   document.getElementById("resetSpaceBtn")?.addEventListener("click", () => {
     rotX = 0;
     rotY = 0;

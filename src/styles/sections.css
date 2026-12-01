@@ -91,8 +91,10 @@
   display: block;
 }
 
-.cylinder-card:hover {
-  box-shadow: 0 22px 44px rgba(255, 123, 41, 0.32), 0 10px 24px rgba(0, 0, 0, 0.22);
+@media (hover: hover) {
+  .cylinder-card:hover {
+    box-shadow: 0 22px 44px rgba(255, 123, 41, 0.32), 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
 }
 
 /* ================= SECTION 3: DRAGGABLE POLAROIDS & BUTTERFLIES ================= */
@@ -141,9 +143,14 @@
   transition: transform 0.2s ease;
 }
 
-.butterfly-btn:active,
-.butterfly-btn:hover {
+.butterfly-btn:active {
   transform: scale(1.25) !important;
+}
+
+@media (hover: hover) {
+  .butterfly-btn:hover {
+    transform: scale(1.25) !important;
+  }
 }
 
 /* ================= SECTION 4: SPIRAL SCRAPBOOK ================= */
@@ -184,10 +191,16 @@
   cursor: pointer;
 }
 
-.space-photo-node:active,
-.space-photo-node:hover {
+.space-photo-node:active {
   border-color: #ff7b29;
   box-shadow: 0 0 32px rgba(255, 123, 41, 0.7);
+}
+
+@media (hover: hover) {
+  .space-photo-node:hover {
+    border-color: #ff7b29;
+    box-shadow: 0 0 32px rgba(255, 123, 41, 0.7);
+  }
 }
 
 /* ================= SECTION 6: IPHONE SURPRISE ================= */
