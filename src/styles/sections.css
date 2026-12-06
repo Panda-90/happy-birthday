@@ -115,53 +115,475 @@
   }
 }
 
+.polaroid-draggable img {
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) {
+  .polaroid-draggable:hover {
+    z-index: 60 !important;
+    border-color: var(--ring);
+    box-shadow: 0 20px 42px rgba(227, 175, 53, 0.28), 0 8px 20px rgba(0, 0, 0, 0.55);
+  }
+
+  .polaroid-draggable:hover img {
+    transform: scale(1.06);
+  }
+}
+
 .polaroid-draggable:active {
   cursor: grabbing;
   border-color: var(--ring);
   box-shadow: 0 24px 48px rgba(227, 175, 53, 0.25);
 }
 
-.butterfly-btn {
+.butterfly-node {
   position: absolute;
   z-index: 35;
+  animation: butterflyDrift 6.5s ease-in-out infinite;
+}
+
+.butterfly-node.is-open {
+  z-index: 65 !important;
+  animation-play-state: paused !important;
+}
+
+.butterfly-btn {
+  position: relative;
   min-width: 48px;
   min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  animation: butterflyDrift 6.5s ease-in-out infinite;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
   transition: transform 0.2s ease;
 }
 
-.butterfly-btn:active {
-  transform: scale(1.25) !important;
+.butterfly-btn:active,
+.butterfly-node.is-open .butterfly-btn {
+  transform: scale(1.2);
 }
 
 @media (hover: hover) {
   .butterfly-btn:hover {
-    transform: scale(1.25) !important;
+    transform: scale(1.2);
   }
 }
 
-/* ================= SECTION 4: SPIRAL SCRAPBOOK ================= */
-.scrapbook-book {
-  perspective: 1800px;
-  touch-action: pan-y;
+.butterfly-tooltip {
+  position: absolute;
+  width: 224px;
+  max-width: 68vw;
+  background: rgba(16, 16, 19, 0.96);
+  color: var(--foreground);
+  border: 1px solid rgba(227, 175, 53, 0.6);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 18px rgba(227, 175, 53, 0.22);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 70;
 }
 
-.scrapbook-page-card {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+.butterfly-node.is-open .butterfly-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* ================= SECTION 4: 3D JOURNAL SPREAD CAROUSEL ================= */
+@font-face {
+  font-family: "JSC Hand";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local("Caveat"), local("Segoe Script"), local("Comic Sans MS");
+}
+
+.jsc-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 35%, #17171b 0%, #101013 55%, #09090b 100%);
+  color: #fafafa;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  container-type: inline-size;
+}
+
+.jsc-root:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(227, 175, 53, 0.55);
+}
+
+.jsc-top {
+  position: relative;
+  padding: max(16px, 1.8cqi) max(16px, 2cqi) 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+.jsc-group {
+  display: flex;
+  gap: max(8px, 0.8cqi);
+}
+
+.jsc-chip {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: clamp(40px, 3.4cqi, 46px);
+  height: clamp(40px, 3.4cqi, 46px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
+  cursor: pointer;
+  color: #fafafa;
+  background: rgba(23, 23, 27, 0.85);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.jsc-chip:hover {
+  background: #1c1c21;
+  border-color: rgba(227, 175, 53, 0.45);
+}
+
+.jsc-chip[aria-pressed="true"] {
+  border-color: #e3af35;
+  color: #e3af35;
+  box-shadow: 0 0 16px rgba(227, 175, 53, 0.22);
+}
+
+.jsc-chip svg {
+  width: 46%;
+  height: 46%;
+}
+
+.jsc-head {
+  position: absolute;
+  left: 50%;
+  top: max(46px, 4.4cqi);
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.jsc-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(24px, 3cqi, 44px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #fafafa;
+}
+
+.jsc-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.55em;
+  font-size: clamp(11px, 1cqi, 14px);
+  font-weight: 600;
+  color: #e3af35;
+}
+
+.jsc-meta svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.jsc-stage {
+  position: relative;
+  margin-top: clamp(68px, 7.2cqi, 108px);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.jsc-stage[data-drag] {
+  cursor: grabbing;
+}
+
+.jsc-floor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--jsc-w) * 1.55);
+  height: calc(var(--jsc-h) * 0.62);
+  transform: translate(-50%, calc(var(--jsc-h) * 0.2));
+  background: #000000;
+  opacity: 0.65;
+  filter: blur(calc(var(--jsc-w) * 0.03));
+  border-radius: calc(var(--jsc-w) * 0.04);
+  pointer-events: none;
+}
+
+.jsc-view {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--jsc-w) * 2.3);
+  perspective-origin: 50% 46%;
+}
+
+.jsc-scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
   transform-style: preserve-3d;
 }
 
-.gingham-pattern {
-  background-color: var(--secondary);
-  background-image:
-    linear-gradient(90deg, rgba(227, 175, 53, 0.16) 50%, transparent 50%),
-    linear-gradient(rgba(227, 175, 53, 0.16) 50%, transparent 50%);
-  background-size: 18px 18px;
+.jsc-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+
+.jsc-page {
+  position: absolute;
+  top: calc(var(--jsc-h) * -0.5);
+  width: calc(var(--jsc-w) * 0.5);
+  height: var(--jsc-h);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #17171b;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+}
+
+.jsc-page[data-side="l"] {
+  left: calc(var(--jsc-w) * -0.5);
+  transform-origin: 100% 50%;
+  border-radius: calc(var(--jsc-w) * 0.034) 0 0 calc(var(--jsc-w) * 0.034);
+}
+
+.jsc-page[data-side="r"] {
+  left: 0;
+  transform-origin: 0 50%;
+  border-radius: 0 calc(var(--jsc-w) * 0.034) calc(var(--jsc-w) * 0.034) 0;
+}
+
+.jsc-sheet {
+  position: absolute;
+  top: 0;
+  width: var(--jsc-w);
+  height: var(--jsc-h);
+  pointer-events: none;
+}
+
+.jsc-page[data-side="l"] > .jsc-sheet {
+  left: 0;
+}
+
+.jsc-page[data-side="r"] > .jsc-sheet {
+  left: calc(var(--jsc-w) * -0.5);
+}
+
+.jsc-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+}
+
+.jsc-gutter {
+  position: absolute;
+  inset: 0;
+}
+
+.jsc-page[data-side="l"] .jsc-gutter {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 82%, rgba(9, 9, 11, 0.18) 93%, rgba(9, 9, 11, 0.48));
+}
+
+.jsc-page[data-side="r"] .jsc-gutter {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 82%, rgba(9, 9, 11, 0.18) 93%, rgba(9, 9, 11, 0.48));
+}
+
+.jsc-shade {
+  position: absolute;
+  inset: 0;
+  background: #09090b;
+  opacity: var(--jsc-s, 0);
+}
+
+.jsc-print {
+  position: absolute;
+  margin: 0;
+  background: #fbfaf6;
+  padding: 3.5% 3.5% 0;
+  box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.45), 0 0.1em 0.2em rgba(0, 0, 0, 0.3);
+  font-size: calc(var(--jsc-w) * 0.01);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.jsc-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.jsc-print figcaption {
+  font-family: "Caveat", "JSC Hand", cursive;
+  font-weight: 600;
+  color: #17171b;
+  text-align: center;
+  font-size: calc(var(--jsc-w) * 0.025);
+  line-height: 1;
+  padding: 0.32em 0 0.4em;
+}
+
+.jsc-print[data-tape] {
+  padding: 0;
+  background: none;
+}
+
+.jsc-print[data-tape]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6%;
+  width: 46%;
+  height: 11%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(227, 175, 53, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.jsc-print[data-tape] figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.1em;
+  color: #fafafa;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.jsc-note {
+  position: absolute;
+  font-family: "Caveat", "JSC Hand", cursive;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #17171b;
+}
+
+.jsc-note[data-style="card"] {
+  background: #f6f1e6;
+  padding: 0.7em 0.85em 0.8em;
+  box-shadow: 0 0.3em 0.9em rgba(0, 0, 0, 0.35);
+  clip-path: polygon(0 3%, 7% 0, 18% 2%, 31% 0, 46% 2%, 60% 0, 74% 2%, 88% 0, 100% 2%, 99% 100%, 84% 98%, 69% 100%, 52% 98%, 37% 100%, 21% 98%, 6% 100%, 1% 97%);
+}
+
+.jsc-note[data-style="ink"] {
+  color: #fafafa;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 14px rgba(0, 0, 0, 0.5);
+}
+
+.jsc-note b {
+  display: block;
+  font-weight: 700;
+  font-size: calc(var(--jsc-w) * 0.048);
+  margin-bottom: 0.12em;
+}
+
+.jsc-note span {
+  display: block;
+  font-size: calc(var(--jsc-w) * 0.028);
+}
+
+.jsc-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.4cqi, 20px);
+  padding: clamp(10px, 1.4cqi, 20px) 16px clamp(76px, 9cqi, 96px);
+  position: relative;
+  z-index: 10;
+}
+
+.jsc-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: clamp(44px, 3.6cqi, 52px);
+  height: clamp(44px, 3.6cqi, 52px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
+  cursor: pointer;
+  color: #fafafa;
+  background: #17171b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s, background 0.2s;
+}
+
+.jsc-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(227, 175, 53, 0.65);
+  background: #1c1c21;
+}
+
+.jsc-btn:active {
+  transform: scale(0.94);
+}
+
+.jsc-btn svg {
+  width: 44%;
+  height: 44%;
+}
+
+.jsc-btn-accent {
+  background: #e3af35;
+  color: #09090b;
+  border-color: #e3af35;
+}
+
+.jsc-btn-accent:hover {
+  background: #eab949;
+  border-color: #eab949;
+}
+
+.jsc-chip:focus-visible,
+.jsc-btn:focus-visible {
+  outline: 2px solid #e3af35;
+  outline-offset: 3px;
+}
+
+.jsc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsc-btn,
+  .jsc-chip {
+    transition: none;
+  }
 }
 
 /* ================= SECTION 5: 3D STARFIELD UNIVERSE ================= */
@@ -212,4 +634,54 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #fafafa;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= SECTION 3.5: 3D STELLAR CARD GALLERY ================= */
+.stellar-viewport {
+  perspective: 1100px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.stellar-world {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.stellar-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgba(227, 175, 53, 0.22);
+  box-shadow: 0 0 24px rgba(227, 175, 53, 0.08), inset 0 0 24px rgba(227, 175, 53, 0.06);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.stellar-card {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  cursor: pointer;
+}
+
+.stellar-card img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stellar-card:active {
+  border-color: var(--ring);
+  box-shadow: 0 0 28px rgba(227, 175, 53, 0.6);
+}
+
+@media (hover: hover) {
+  .stellar-card:hover {
+    border-color: var(--ring);
+    box-shadow: 0 0 28px rgba(227, 175, 53, 0.65);
+  }
+
+  .stellar-card:hover img {
+    transform: scale(1.12);
+  }
 }

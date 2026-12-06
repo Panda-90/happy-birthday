@@ -1,116 +1,173 @@
 import { PHOTO_GALLERY } from "../config/state.js";
 import { bindModalBackdropClose, closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
+import { destroyWishShader, mountWishShader } from "./atcShaderSection.js";
 
-const BUTTERFLIES = [
-  { x: 38, y: 20, color1: "#93c5fd", color2: "#3b82f6", delay: "0s" },
-  { x: 42, y: 46, color1: "#f9a8d4", color2: "#ec4899", delay: "1.4s" },
-  { x: 39, y: 70, color1: "#fcd34d", color2: "#f59e0b", delay: "2.3s" }
+const WISH_STORAGE_KEY = "bestie_wish_wall_butterflies_v1";
+
+const PRESET_BUTTERFLIES = [
+  {
+    id: "preset-1",
+    x: 38,
+    y: 20,
+    color1: "#93c5fd",
+    color2: "#3b82f6",
+    delay: "0s",
+    sender: "Day One",
+    message: "To endless late-night talks and zero-judgment chaos—Happy Birthday, Bestie! 🎂✨"
+  },
+  {
+    id: "preset-2",
+    x: 42,
+    y: 46,
+    color1: "#f9a8d4",
+    color2: "#ec4899",
+    delay: "1.4s",
+    sender: "Partner in Crime",
+    message: "No matter how wild the plan is, you're always my first call. Keep shining, legend! 🔥🙌"
+  },
+  {
+    id: "preset-3",
+    x: 39,
+    y: 70,
+    color1: "#fcd34d",
+    color2: "#f59e0b",
+    delay: "2.3s",
+    sender: "Bestie Squad",
+    message: "Another year older, still the most iconic person in the room. Have the best one yet! 🥳💫"
+  }
 ];
 
 let polaroidBoardArea;
-let butterflyModal;
+let customWishModal;
+let wishWallLightbox;
+let wishWallShaderCanvas;
+let wishWallLightboxFallbackImg;
+let wishWallLightboxCaption;
+let wishWallLightboxCounter;
+
 let topZIndex = 20;
+let pinnedButterflyNode = null;
+let currentLightboxIndex = 0;
+let isWishLightboxOpen = false;
+
+function loadCustomWishes() {
+  try {
+    const raw = window.localStorage.getItem(WISH_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((w) => w && typeof w.message === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomWishes(wishes) {
+  try {
+    window.localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
 
 function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-        { caption: "Partner in Crime 🤜🤛", x: 5, y: 3, rot: -6, img: PHOTO_GALLERY[8] },
-        { caption: "Day One 🌟", x: 54, y: 4, rot: 5, img: PHOTO_GALLERY[9] },
-        { caption: "Chaos Buddy 🎉", x: 6, y: 26, rot: 4, img: PHOTO_GALLERY[10] },
-        { caption: "Vibe Check ✨", x: 53, y: 27, rot: -5, img: PHOTO_GALLERY[11] },
-        { caption: "Pure Gold 🙌", x: 5, y: 49, rot: -4, img: PHOTO_GALLERY[12] },
-        { caption: "Legend 🔥", x: 54, y: 50, rot: 6, img: PHOTO_GALLERY[13] },
-        { caption: "Iconic 🥳", x: 6, y: 71, rot: 5, img: PHOTO_GALLERY[14] },
-        { caption: "Bestie Forever 💫", x: 53, y: 72, rot: -4, img: PHOTO_GALLERY[15] }
+        { caption: "Partner in Crime 🤜🤛", x: 5, y: 2, rot: -6, img: PHOTO_GALLERY[8] },
+        { caption: "Day One 🌟", x: 53, y: 3, rot: 5, img: PHOTO_GALLERY[9] },
+        { caption: "Chaos Buddy 🎉", x: 6, y: 18, rot: 4, img: PHOTO_GALLERY[10] },
+        { caption: "Vibe Check ✨", x: 52, y: 19, rot: -5, img: PHOTO_GALLERY[11] },
+        { caption: "Pure Gold 🙌", x: 5, y: 34, rot: -4, img: PHOTO_GALLERY[12] },
+        { caption: "Legend 🔥", x: 53, y: 35, rot: 6, img: PHOTO_GALLERY[13] },
+        { caption: "Iconic 🥳", x: 6, y: 50, rot: 5, img: PHOTO_GALLERY[14] },
+        { caption: "Bestie Forever 💫", x: 52, y: 51, rot: -4, img: PHOTO_GALLERY[15] },
+        { caption: "Core Memory ⚡", x: 5, y: 66, rot: -5, img: PHOTO_GALLERY[16] },
+        { caption: "Ride or Die 🚀", x: 53, y: 67, rot: 4, img: PHOTO_GALLERY[17] },
+        { caption: "Unstoppable 💥", x: 6, y: 81, rot: 5, img: PHOTO_GALLERY[18] },
+        { caption: "Main Character 👑", x: 52, y: 82, rot: -6, img: PHOTO_GALLERY[19] }
       ]
     : [
-        { caption: "Partner in Crime 🤜🤛", x: 9, y: 10, rot: -7, img: PHOTO_GALLERY[8] },
-        { caption: "Day One 🌟", x: 31, y: 8, rot: 4, img: PHOTO_GALLERY[9] },
-        { caption: "Chaos Buddy 🎉", x: 53, y: 10, rot: -5, img: PHOTO_GALLERY[10] },
-        { caption: "Vibe Check ✨", x: 75, y: 12, rot: 6, img: PHOTO_GALLERY[11] },
-        { caption: "Pure Gold 🙌", x: 8, y: 52, rot: 5, img: PHOTO_GALLERY[12] },
-        { caption: "Legend 🔥", x: 28, y: 55, rot: -6, img: PHOTO_GALLERY[13] },
-        { caption: "Iconic 🥳", x: 50, y: 52, rot: 4, img: PHOTO_GALLERY[14] },
-        { caption: "Bestie Forever 💫", x: 73, y: 51, rot: -5, img: PHOTO_GALLERY[15] }
+        { caption: "Partner in Crime 🤜🤛", x: 4, y: 4, rot: -7, img: PHOTO_GALLERY[8] },
+        { caption: "Day One 🌟", x: 28, y: 3, rot: 4, img: PHOTO_GALLERY[9] },
+        { caption: "Chaos Buddy 🎉", x: 54, y: 5, rot: -5, img: PHOTO_GALLERY[10] },
+        { caption: "Vibe Check ✨", x: 78, y: 4, rot: 6, img: PHOTO_GALLERY[11] },
+        { caption: "Pure Gold 🙌", x: 6, y: 35, rot: 5, img: PHOTO_GALLERY[12] },
+        { caption: "Legend 🔥", x: 29, y: 37, rot: -6, img: PHOTO_GALLERY[13] },
+        { caption: "Iconic 🥳", x: 53, y: 35, rot: 4, img: PHOTO_GALLERY[14] },
+        { caption: "Bestie Forever 💫", x: 77, y: 36, rot: -5, img: PHOTO_GALLERY[15] },
+        { caption: "Core Memory ⚡", x: 5, y: 66, rot: -4, img: PHOTO_GALLERY[16] },
+        { caption: "Ride or Die 🚀", x: 28, y: 67, rot: 5, img: PHOTO_GALLERY[17] },
+        { caption: "Unstoppable 💥", x: 54, y: 65, rot: -6, img: PHOTO_GALLERY[18] },
+        { caption: "Main Character 👑", x: 78, y: 66, rot: 4, img: PHOTO_GALLERY[19] }
       ];
 }
 
-export function buildPolaroidBoard() {
-  if (!polaroidBoardArea) return;
-  polaroidBoardArea.innerHTML = "";
-  const polaroids = getPolaroidLayout();
+function renderWishWallLightboxSlide() {
+  const items = getPolaroidLayout();
+  const safeIdx = ((currentLightboxIndex % items.length) + items.length) % items.length;
+  currentLightboxIndex = safeIdx;
+  const item = items[safeIdx];
 
-  polaroids.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "polaroid-draggable";
-    card.style.left = `${item.x}%`;
-    card.style.top = `${item.y}%`;
-    card.style.transform = `rotate(${item.rot}deg)`;
-    card.style.zIndex = 10 + index;
+  if (wishWallLightboxCounter) {
+    wishWallLightboxCounter.textContent = `${safeIdx + 1} / ${items.length}`;
+  }
+  if (wishWallLightboxCaption) {
+    wishWallLightboxCaption.textContent = item.caption;
+  }
 
-    card.innerHTML = `
-      <span class="absolute -top-2.5 -right-2.5 text-base sm:text-lg drop-shadow pointer-events-none">⚡</span>
-      <div class="w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-[#17171b] pointer-events-none">
-        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/17171b/e3af35?text=Bestie+Memory'" />
-      </div>
-      <p class="font-handwriting text-center text-base sm:text-xl text-[#fafafa] mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
-    `;
-
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let origLeft = 0;
-    let origTop = 0;
-
-    card.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      topZIndex++;
-      card.style.zIndex = topZIndex;
-      card.setPointerCapture(e.pointerId);
-      startX = e.clientX;
-      startY = e.clientY;
-      origLeft = card.offsetLeft;
-      origTop = card.offsetTop;
-      card.style.transform = "rotate(0deg) scale(1.06)";
-    });
-
-    card.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      const maxLeft = polaroidBoardArea.clientWidth - card.offsetWidth;
-      const maxTop = polaroidBoardArea.clientHeight - card.offsetHeight;
-      const nextLeft = Math.max(0, Math.min(maxLeft, origLeft + dx));
-      const nextTop = Math.max(0, Math.min(maxTop, origTop + dy));
-      card.style.left = `${nextLeft}px`;
-      card.style.top = `${nextTop}px`;
-    });
-
-    const endDrag = (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      if (card.hasPointerCapture(e.pointerId)) {
-        card.releasePointerCapture(e.pointerId);
-      }
-      card.style.transform = `rotate(${item.rot}deg) scale(1)`;
-    };
-
-    card.addEventListener("pointerup", endDrag);
-    card.addEventListener("pointercancel", endDrag);
-
-    polaroidBoardArea.appendChild(card);
+  mountWishShader({
+    canvas: wishWallShaderCanvas,
+    fallbackImg: wishWallLightboxFallbackImg,
+    imageSrc: item.img
   });
+}
 
-  BUTTERFLIES.forEach((b) => {
-    const btn = document.createElement("button");
-    btn.className = "butterfly-btn focus:outline-none";
-    btn.style.left = `${b.x}%`;
-    btn.style.top = `${b.y}%`;
-    btn.style.animationDelay = b.delay;
-    btn.setAttribute("aria-label", "Catch butterfly for secret message");
+function openWishWallLightbox(index) {
+  currentLightboxIndex = index;
+  isWishLightboxOpen = true;
+  openFlexModal(wishWallLightbox);
+  renderWishWallLightboxSlide();
+}
 
-    btn.innerHTML = `
+function closeWishWallLightboxModal() {
+  if (!isWishLightboxOpen) return;
+  isWishLightboxOpen = false;
+  destroyWishShader();
+  closeFlexModal(wishWallLightbox);
+}
+
+function stepWishWallLightbox(delta) {
+  currentLightboxIndex += delta;
+  renderWishWallLightboxSlide();
+}
+
+function closeAllButterflyTooltips() {
+  if (!polaroidBoardArea) return;
+  polaroidBoardArea.querySelectorAll(".butterfly-node.is-open").forEach((node) => {
+    node.classList.remove("is-open");
+  });
+  pinnedButterflyNode = null;
+}
+
+function createButterflyNode(b) {
+  const node = document.createElement("div");
+  node.className = "butterfly-node";
+  node.style.left = `${b.x}%`;
+  node.style.top = `${b.y}%`;
+  node.style.animationDelay = b.delay || "0s";
+
+  const verticalPos = b.y < 28 ? "top-full mt-2" : "bottom-full mb-2";
+  const horizontalPos =
+    b.x < 24
+      ? "left-0"
+      : b.x > 68
+        ? "right-0"
+        : "left-1/2 -translate-x-1/2";
+
+  const senderLabel = b.sender?.trim() ? escapeHtml(b.sender.trim()) : "Birthday Wish";
+
+  node.innerHTML = `
+    <button type="button" class="butterfly-btn focus:outline-none" aria-label="View wish from ${senderLabel}">
       <svg width="46" height="40" viewBox="0 0 64 56" fill="none">
         <g class="wing-l">
           <path d="M31 28 C18 8, 2 10, 6 26 C8 34, 20 33, 31 30 Z" fill="${b.color1}" stroke="${b.color2}" stroke-width="1.5"/>
@@ -120,21 +177,260 @@ export function buildPolaroidBoard() {
           <path d="M33 28 C46 8, 62 10, 58 26 C56 34, 44 33, 33 30 Z" fill="${b.color1}" stroke="${b.color2}" stroke-width="1.5"/>
           <path d="M33 30 C46 33, 56 44, 48 50 C41 54, 35 42, 33 32 Z" fill="${b.color2}" opacity="0.9"/>
         </g>
-        <rect x="30.5" y="18" width="3" height="22" rx="1.5" fill="#1f2937"/>
+        <rect x="30.5" y="18" width="3" height="22" rx="1.5" fill="#fafafa"/>
       </svg>
+    </button>
+    <div class="butterfly-tooltip ${verticalPos} ${horizontalPos}" role="tooltip">
+      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#e3af35] mb-1">
+        <span>🦋</span>
+        <span class="truncate">${senderLabel}</span>
+      </div>
+      <p class="text-xs leading-relaxed text-[#fafafa]">${escapeHtml(b.message)}</p>
+    </div>
+  `;
+
+  const btn = node.querySelector(".butterfly-btn");
+
+  node.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (pinnedButterflyNode && pinnedButterflyNode !== node) {
+      pinnedButterflyNode.classList.remove("is-open");
+      pinnedButterflyNode = null;
+    }
+    node.classList.add("is-open");
+  });
+
+  node.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (pinnedButterflyNode !== node) {
+      node.classList.remove("is-open");
+    }
+  });
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (pinnedButterflyNode === node) {
+      node.classList.remove("is-open");
+      pinnedButterflyNode = null;
+      return;
+    }
+    closeAllButterflyTooltips();
+    node.classList.add("is-open");
+    pinnedButterflyNode = node;
+  });
+
+  return node;
+}
+
+export function buildPolaroidBoard() {
+  if (!polaroidBoardArea) return;
+  polaroidBoardArea.innerHTML = "";
+  pinnedButterflyNode = null;
+  const polaroids = getPolaroidLayout();
+
+  polaroids.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "polaroid-draggable";
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `View ${item.caption} in full screen`);
+    card.style.left = `${item.x}%`;
+    card.style.top = `${item.y}%`;
+    card.style.transform = `rotate(${item.rot}deg)`;
+    card.style.zIndex = 10 + index;
+
+    card.innerHTML = `
+      <div class="relative w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-[#17171b] pointer-events-none">
+        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/17171b/e3af35?text=Bestie+Memory'" />
+      </div>
+      <p class="font-handwriting text-center text-base sm:text-xl text-[#fafafa] mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
     `;
 
-    btn.addEventListener("click", () => openFlexModal(butterflyModal));
-    polaroidBoardArea.appendChild(btn);
+    let isPointerDown = false;
+    let isDragging = false;
+    let maxPointerMove = 0;
+    let startX = 0;
+    let startY = 0;
+    let origLeft = 0;
+    let origTop = 0;
+
+    card.addEventListener("pointerdown", (e) => {
+      closeAllButterflyTooltips();
+      isPointerDown = true;
+      isDragging = false;
+      maxPointerMove = 0;
+      topZIndex++;
+      card.style.zIndex = topZIndex;
+      card.setPointerCapture(e.pointerId);
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = card.offsetLeft;
+      origTop = card.offsetTop;
+    });
+
+    card.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      maxPointerMove = Math.max(maxPointerMove, Math.hypot(dx, dy));
+
+      if (!isDragging && maxPointerMove >= 6) {
+        isDragging = true;
+        card.style.transform = "rotate(0deg) scale(1.06)";
+      }
+
+      if (!isDragging) return;
+      const maxLeft = polaroidBoardArea.clientWidth - card.offsetWidth;
+      const maxTop = polaroidBoardArea.clientHeight - card.offsetHeight;
+      const nextLeft = Math.max(0, Math.min(maxLeft, origLeft + dx));
+      const nextTop = Math.max(0, Math.min(maxTop, origTop + dy));
+      card.style.left = `${nextLeft}px`;
+      card.style.top = `${nextTop}px`;
+    });
+
+    const endInteraction = (e) => {
+      if (!isPointerDown) return;
+      const moved = maxPointerMove;
+      const wasCancelled = e.type === "pointercancel";
+      isPointerDown = false;
+      isDragging = false;
+      if (card.hasPointerCapture(e.pointerId)) {
+        card.releasePointerCapture(e.pointerId);
+      }
+      card.style.transform = `rotate(${item.rot}deg) scale(1)`;
+
+      if (!wasCancelled && moved < 6) {
+        openWishWallLightbox(index);
+      }
+    };
+
+    card.addEventListener("pointerup", endInteraction);
+    card.addEventListener("pointercancel", endInteraction);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openWishWallLightbox(index);
+      }
+    });
+
+    polaroidBoardArea.appendChild(card);
+  });
+
+  const allButterflies = [...PRESET_BUTTERFLIES, ...loadCustomWishes()];
+  allButterflies.forEach((b) => {
+    polaroidBoardArea.appendChild(createButterflyNode(b));
   });
 }
 
 export function initPolaroidBoard() {
   polaroidBoardArea = document.getElementById("polaroidBoardArea");
-  butterflyModal = document.getElementById("butterflyModal");
+  customWishModal = document.getElementById("customWishModal");
+  wishWallLightbox = document.getElementById("wishWallLightbox");
+  wishWallShaderCanvas = document.getElementById("wishWallShaderCanvas");
+  wishWallLightboxFallbackImg = document.getElementById("wishWallLightboxFallbackImg");
+  wishWallLightboxCaption = document.getElementById("wishWallLightboxCaption");
+  wishWallLightboxCounter = document.getElementById("wishWallLightboxCounter");
 
   buildPolaroidBoard();
-  document.getElementById("resetBoardBtn")?.addEventListener("click", buildPolaroidBoard);
-  document.getElementById("closeButterflyModal")?.addEventListener("click", () => closeFlexModal(butterflyModal));
-  bindModalBackdropClose(butterflyModal);
+
+  polaroidBoardArea?.addEventListener("click", (e) => {
+    if (!e.target.closest(".butterfly-node")) {
+      closeAllButterflyTooltips();
+    }
+  });
+
+  document.getElementById("closeWishWallLightbox")?.addEventListener("click", closeWishWallLightboxModal);
+  document.getElementById("prevWishWallLightbox")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepWishWallLightbox(-1);
+  });
+  document.getElementById("nextWishWallLightbox")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepWishWallLightbox(1);
+  });
+
+  wishWallLightbox?.addEventListener("click", (e) => {
+    if (e.target === wishWallLightbox || e.target.id === "wishWallLightboxStage") {
+      closeWishWallLightboxModal();
+    }
+  });
+
+  let lbSwipeStartX = 0;
+  let lbSwipeStartY = 0;
+  wishWallLightbox?.addEventListener(
+    "touchstart",
+    (e) => {
+      lbSwipeStartX = e.touches[0].clientX;
+      lbSwipeStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  wishWallLightbox?.addEventListener(
+    "touchend",
+    (e) => {
+      if (!isWishLightboxOpen) return;
+      const dx = e.changedTouches[0].clientX - lbSwipeStartX;
+      const dy = e.changedTouches[0].clientY - lbSwipeStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        stepWishWallLightbox(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllButterflyTooltips();
+      closeWishWallLightboxModal();
+    }
+    if (!isWishLightboxOpen) return;
+    if (e.key === "ArrowLeft") stepWishWallLightbox(-1);
+    if (e.key === "ArrowRight") stepWishWallLightbox(1);
+  });
+
+  const wishSenderInput = document.getElementById("wishSenderInput");
+  const wishMessageInput = document.getElementById("wishMessageInput");
+
+  document.getElementById("openCustomWishBtn")?.addEventListener("click", () => {
+    closeAllButterflyTooltips();
+    openFlexModal(customWishModal);
+    setTimeout(() => wishMessageInput?.focus(), 60);
+  });
+
+  document.getElementById("closeCustomWishModal")?.addEventListener("click", () => closeFlexModal(customWishModal));
+  document.getElementById("cancelCustomWishBtn")?.addEventListener("click", () => closeFlexModal(customWishModal));
+  bindModalBackdropClose(customWishModal);
+
+  document.getElementById("customWishForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const message = wishMessageInput?.value.trim();
+    if (!message) return;
+
+    const sender = wishSenderInput?.value.trim() || "Bestie";
+    const newButterfly = {
+      id: `custom-${Date.now()}`,
+      x: Math.round(10 + Math.random() * 74),
+      y: Math.round(12 + Math.random() * 64),
+      color1: "#fde68a",
+      color2: "#e3af35",
+      delay: `${(Math.random() * 2.5).toFixed(2)}s`,
+      sender,
+      message,
+      isCustom: true
+    };
+
+    const existing = loadCustomWishes();
+    saveCustomWishes([...existing, newButterfly]);
+
+    const node = createButterflyNode(newButterfly);
+    polaroidBoardArea?.appendChild(node);
+
+    closeAllButterflyTooltips();
+    node.classList.add("is-open");
+    pinnedButterflyNode = node;
+
+    if (wishSenderInput) wishSenderInput.value = "";
+    if (wishMessageInput) wishMessageInput.value = "";
+    closeFlexModal(customWishModal);
+  });
 }

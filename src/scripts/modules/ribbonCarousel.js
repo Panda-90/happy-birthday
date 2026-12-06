@@ -195,13 +195,12 @@ function renderTiltedGridBand(layout) {
 
     for (let k = 0; k < SLICES; k++) {
       const slice = document.createElement("div");
-      slice.className = `tgh-slice-bestie absolute top-0 overflow-hidden bg-[#101013]${
-        k === 0
-          ? " tgh-slice-first rounded-l-[var(--radius)]"
-          : k === SLICES - 1
-            ? " tgh-slice-last rounded-r-[var(--radius)]"
-            : ""
-      }`;
+      slice.className = `tgh-slice-bestie absolute top-0 overflow-hidden bg-[#101013]${k === 0
+        ? " tgh-slice-first rounded-l-[var(--radius)]"
+        : k === SLICES - 1
+          ? " tgh-slice-last rounded-r-[var(--radius)]"
+          : ""
+        }`;
       slice.style.left = u((aspectRatio - share) / 2);
       slice.style.width = k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`;
       slice.style.height = u(1);

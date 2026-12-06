@@ -6,6 +6,7 @@ import { buildPolaroidBoard, initPolaroidBoard } from "./modules/polaroidBoard.j
 import { buildRibbonCarousel, initRibbonCarousel } from "./modules/ribbonCarousel.js";
 import { initScrapbook } from "./modules/scrapbook.js";
 import { buildSpaceUniverse, initSpaceUniverse, initStarfield } from "./modules/spaceUniverse.js";
+import { buildStellarGallery, initStellarGallery, initStellarStarfield } from "./modules/stellarGallery.js";
 import { initTheaterCountdown, startTheaterIntro } from "./modules/theaterCountdown.js";
 
 function bootstrap() {
@@ -13,11 +14,13 @@ function bootstrap() {
   initTheaterCountdown();
   initRibbonCarousel();
   initPolaroidBoard();
+  initStellarGallery();
   initScrapbook({
     onPhotoSwap: () => {
       renderCustomizePhotoStrip();
       buildRibbonCarousel();
       buildPolaroidBoard();
+      buildStellarGallery();
       buildSpaceUniverse();
     }
   });
@@ -32,6 +35,8 @@ function bootstrap() {
     resizeDebounce = setTimeout(() => {
       buildRibbonCarousel();
       buildPolaroidBoard();
+      initStellarStarfield();
+      buildStellarGallery();
       initStarfield();
       buildSpaceUniverse();
     }, 220);
