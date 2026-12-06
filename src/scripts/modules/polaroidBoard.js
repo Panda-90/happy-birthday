@@ -51,10 +51,10 @@ export function buildPolaroidBoard() {
 
     card.innerHTML = `
       <span class="absolute -top-2.5 -right-2.5 text-base sm:text-lg drop-shadow pointer-events-none">⚡</span>
-      <div class="w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-neutral-100 pointer-events-none">
-        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/fde68a/78350f?text=Bestie+Memory'" />
+      <div class="w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-[#17171b] pointer-events-none">
+        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/17171b/e3af35?text=Bestie+Memory'" />
       </div>
-      <p class="font-handwriting text-center text-base sm:text-xl text-neutral-800 mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
+      <p class="font-handwriting text-center text-base sm:text-xl text-[#fafafa] mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
     `;
 
     let isDragging = false;

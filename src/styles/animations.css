@@ -139,7 +139,7 @@
 .eq-bar {
   width: 2.5px;
   border-radius: 999px;
-  background: #1ed760;
+  background: var(--ring);
   animation: eqPulse 0.7s ease-in-out infinite;
 }
 

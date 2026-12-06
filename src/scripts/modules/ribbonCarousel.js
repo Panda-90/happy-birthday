@@ -12,6 +12,46 @@ const CYLINDER_CAPTIONS = [
   "Bestie Forever 💫"
 ];
 
+/* ── Tilted Grid Hero (16-slice curved inside-cylinder band) ── */
+const SLICES = 16;
+const CAMERA = 1.6;
+const MAX_WIDTH = 55;
+
+const TILTED_CONFIG = {
+  speed: 5,
+  tileHeight: 58,
+  aspectRatio: 4 / 3,
+  gap: 6,
+  axis: 50,
+  curve: 80,
+  fade: 12
+};
+
+function arc(bend) {
+  return (CAMERA - 1 + Math.cos(bend)) / (2 * CAMERA * Math.sin(bend));
+}
+
+function measure(width, height, tile, aspect, gap, bend) {
+  const h = Math.min((tile / 100) * height, ((MAX_WIDTH / 100) * width) / aspect);
+  const radius = width * arc(bend);
+  if (!(h > 0) || !(radius > 0)) {
+    return { columns: 2, sweep: 0, unit: 0, limit: 0 };
+  }
+  const deg = (rad) => (rad * 180) / Math.PI;
+  const unit = deg(h / radius);
+  const pitch = (aspect + gap / 100) * unit;
+  const limit = deg(bend) + (aspect * unit) / 2;
+  const columns = Math.min(60, Math.max(2, Math.ceil((2 * limit) / pitch)));
+  const round = (n) => +n.toFixed(4);
+  const sweep = round((columns * pitch) / 2);
+  return {
+    columns,
+    sweep,
+    unit: round(unit),
+    limit: round(Math.min(sweep, limit))
+  };
+}
+
 let cylinderViewport;
 let cylinderTrack;
 let lightboxModal;
@@ -19,26 +59,11 @@ let lightboxImg;
 let lightboxCaption;
 let lightboxCounter;
 
-let angleY = 0;
-let isDragging = false;
-let isHoverPaused = false;
-let pointerStartX = 0;
-let pointerStartY = 0;
-let startAngle = 0;
-let pointerMoved = 0;
-let pressedCard = null;
-let lastFrameTime = 0;
-let rafId = null;
-
+let currentLayout = null;
+let resizeObserver = null;
 let currentLightboxIdx = 0;
 let isLightboxOpen = false;
 let lastOpenedAt = 0;
-
-function getCylinderRadius() {
-  if (window.innerWidth < 640) return 175;
-  if (window.innerWidth < 1024) return 245;
-  return 315;
-}
 
 function getCylinderItems() {
   return Array.from({ length: 8 }, (_, idx) => ({
@@ -47,9 +72,11 @@ function getCylinderItems() {
   }));
 }
 
-function applyTrackTransform() {
-  if (!cylinderTrack) return;
-  cylinderTrack.style.transform = `rotateY(${angleY}deg)`;
+function preloadGalleryImages() {
+  getCylinderItems().forEach((item) => {
+    const pre = new Image();
+    pre.src = item.img;
+  });
 }
 
 function renderLightboxSlide() {
@@ -91,50 +118,165 @@ function stepLightbox(delta) {
   renderLightboxSlide();
 }
 
-function animateCylinder(timestamp) {
-  if (!lastFrameTime) lastFrameTime = timestamp;
-  const dt = Math.min(50, timestamp - lastFrameTime);
-  lastFrameTime = timestamp;
-
-  if (!isDragging && !isHoverPaused && !isLightboxOpen) {
-    angleY -= dt * 0.012;
-    applyTrackTransform();
+function ensureStyleTag(cssText) {
+  let styleEl = document.getElementById("tiltedGridHeroStyles");
+  if (!styleEl) {
+    styleEl = document.createElement("style");
+    styleEl.id = "tiltedGridHeroStyles";
+    document.head.appendChild(styleEl);
   }
-
-  rafId = requestAnimationFrame(animateCylinder);
+  styleEl.textContent = cssText;
 }
 
-export function buildRibbonCarousel() {
-  if (!cylinderTrack) return;
+function renderTiltedGridBand(layout) {
+  if (!cylinderViewport || !cylinderTrack) return;
+
+  const { speed, tileHeight, aspectRatio, axis, curve, fade } = TILTED_CONFIG;
+  const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
+  const { columns, sweep, unit, limit } = layout;
+
+  const u = (n) =>
+    `calc(${+n.toFixed(4)} * min(${tileHeight}cqh, ${+(MAX_WIDTH / aspectRatio).toFixed(4)}cqw))`;
+
+  const r = 100 * arc(bend);
+  const radius = `${+r.toFixed(3)}cqw`;
+  const turn = (deg) =>
+    `translateZ(${radius}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radius})`;
+
+  const hide = +(((sweep - limit) / (2 * sweep || 1)) * 100).toFixed(4);
+  const orbitName = "tgh-orbit-bestie";
+  const tileClass = "tgh-tile-bestie";
+
+  const css =
+    `@keyframes ${orbitName}{` +
+    `from{transform:${turn(-sweep)}}to{transform:${turn(sweep)}}` +
+    `0%,${hide}%,${100 - hide}%,100%{visibility:hidden}` +
+    `${hide + 0.001}%,${100 - hide - 0.001}%{visibility:visible}}` +
+    `@media(prefers-reduced-motion:reduce){.${tileClass}{animation-play-state:paused}}`;
+
+  ensureStyleTag(css);
+
+  const share = aspectRatio / SLICES;
+  const duration = columns * speed;
+  const mask = `linear-gradient(90deg,transparent,#000 ${fade}%,#000 ${100 - fade}%,transparent)`;
+
+  cylinderViewport.style.containerType = "size";
+  cylinderTrack.className = "absolute inset-0 transition-opacity duration-500";
+  cylinderTrack.style.opacity = "1";
+  cylinderTrack.style.perspective = `${+(r * CAMERA).toFixed(3)}cqw`;
+  cylinderTrack.style.perspectiveOrigin = `50% ${axis}%`;
+  cylinderTrack.style.maskImage = mask;
+  cylinderTrack.style.webkitMaskImage = mask;
   cylinderTrack.innerHTML = "";
-  const radius = getCylinderRadius();
+
   const items = getCylinderItems();
 
-  items.forEach((item, idx) => {
-    const card = document.createElement("div");
-    card.className = "cylinder-card";
-    card.dataset.index = String(idx);
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", `Open memory ${idx + 1}: ${item.caption}`);
-    card.style.transform = `translate(-50%, -50%) rotateY(${idx * 45}deg) translateZ(${radius}px)`;
+  for (let t = 0; t < columns; t++) {
+    const first = columns - 1 - t;
+    let currentImgIdx = first % items.length;
+    const item = items[currentImgIdx];
 
-    card.innerHTML = `
-      <img src="${item.img}" alt="${escapeHtml(item.caption)}" loading="lazy" onerror="this.src='https://placehold.co/300x340/e5e5e5/525252?text=Bestie+${idx + 1}'" />
-      <p class="font-handwriting text-center text-sm sm:text-base text-neutral-800 mt-1.5 leading-none truncate">${escapeHtml(item.caption)}</p>
-    `;
+    const tileEl = document.createElement("div");
+    tileEl.className = `${tileClass} absolute cursor-pointer`;
+    tileEl.setAttribute("role", "button");
+    tileEl.setAttribute("tabindex", "0");
+    tileEl.setAttribute("aria-label", `Open memory: ${item.caption}`);
+    tileEl.style.left = `calc(50% - ${u(aspectRatio / 2)})`;
+    tileEl.style.top = `calc(${axis}% - ${u(0.5)})`;
+    tileEl.style.width = u(aspectRatio);
+    tileEl.style.height = u(1);
+    tileEl.style.transformStyle = "preserve-3d";
+    tileEl.style.animation = `${orbitName} ${duration}s linear ${-t * speed}s infinite`;
 
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openBigScreenLightbox(idx);
+    const tileInner = document.createElement("div");
+    tileInner.className = "tgh-tile-inner relative";
+
+    const sliceImgs = [];
+
+    for (let k = 0; k < SLICES; k++) {
+      const slice = document.createElement("div");
+      slice.className = `tgh-slice-bestie absolute top-0 overflow-hidden bg-[#101013]${
+        k === 0
+          ? " tgh-slice-first rounded-l-[var(--radius)]"
+          : k === SLICES - 1
+            ? " tgh-slice-last rounded-r-[var(--radius)]"
+            : ""
+      }`;
+      slice.style.left = u((aspectRatio - share) / 2);
+      slice.style.width = k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`;
+      slice.style.height = u(1);
+      slice.style.transform = turn((aspectRatio / 2 - (k + 0.5) * share) * unit);
+
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = k === 0 ? escapeHtml(item.caption) : "";
+      img.draggable = false;
+      img.className = "absolute top-0 max-w-none object-cover";
+      img.style.left = u(-k * share);
+      img.style.width = u(aspectRatio);
+      img.style.height = u(1);
+      sliceImgs.push(img);
+
+      slice.appendChild(img);
+      tileInner.appendChild(slice);
+    }
+
+    tileEl.appendChild(tileInner);
+
+    tileEl.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") {
+        cylinderTrack.classList.add("stream-paused");
       }
     });
 
-    cylinderTrack.appendChild(card);
-  });
+    tileEl.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") {
+        cylinderTrack.classList.remove("stream-paused");
+      }
+    });
 
-  applyTrackTransform();
+    tileEl.addEventListener("animationiteration", (e) => {
+      const lap = Math.round(e.elapsedTime / duration);
+      const nextSlot = lap * columns + first;
+      const nextIdx = ((nextSlot % items.length) + items.length) % items.length;
+      if (nextIdx !== currentImgIdx) {
+        currentImgIdx = nextIdx;
+        const nextItem = items[currentImgIdx];
+        tileEl.setAttribute("aria-label", `Open memory: ${nextItem.caption}`);
+        sliceImgs.forEach((imgEl, idx) => {
+          imgEl.src = nextItem.img;
+          if (idx === 0) imgEl.alt = escapeHtml(nextItem.caption);
+        });
+      }
+    });
+
+    tileEl.addEventListener("click", () => {
+      openBigScreenLightbox(currentImgIdx);
+    });
+
+    tileEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBigScreenLightbox(currentImgIdx);
+      }
+    });
+
+    cylinderTrack.appendChild(tileEl);
+  }
+}
+
+export function buildRibbonCarousel() {
+  preloadGalleryImages();
+  if (!cylinderViewport) return;
+
+  const { tileHeight, aspectRatio, gap, curve } = TILTED_CONFIG;
+  const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
+  const width = cylinderViewport.clientWidth || 1200;
+  const height = cylinderViewport.clientHeight || 360;
+  const next = measure(width, height, tileHeight, aspectRatio, gap, bend);
+  currentLayout = next;
+  renderTiltedGridBand(next);
+
   if (isLightboxOpen) {
     renderLightboxSlide();
   }
@@ -150,70 +292,26 @@ export function initRibbonCarousel() {
 
   buildRibbonCarousel();
 
-  if (rafId) cancelAnimationFrame(rafId);
-  lastFrameTime = 0;
-  rafId = requestAnimationFrame(animateCylinder);
-
-  cylinderViewport?.addEventListener("pointerenter", (e) => {
-    if (e.pointerType === "mouse") isHoverPaused = true;
-  });
-
-  cylinderViewport?.addEventListener("pointerleave", () => {
-    isHoverPaused = false;
-  });
-
-  cylinderViewport?.addEventListener(
-    "wheel",
-    (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
-        e.preventDefault();
-        angleY -= e.deltaX * 0.18;
-        applyTrackTransform();
+  if (cylinderViewport && typeof ResizeObserver !== "undefined") {
+    resizeObserver?.disconnect();
+    const { tileHeight, aspectRatio, gap, curve } = TILTED_CONFIG;
+    const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
+    resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const next = measure(width, height, tileHeight, aspectRatio, gap, bend);
+      if (
+        currentLayout &&
+        currentLayout.columns === next.columns &&
+        currentLayout.sweep === next.sweep &&
+        currentLayout.unit === next.unit
+      ) {
+        return;
       }
-    },
-    { passive: false }
-  );
-
-  cylinderViewport?.addEventListener("pointerdown", (e) => {
-    isDragging = true;
-    pointerMoved = 0;
-    pointerStartX = e.clientX;
-    pointerStartY = e.clientY;
-    startAngle = angleY;
-    pressedCard = e.target.closest(".cylinder-card");
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - pointerStartX;
-    const dy = e.clientY - pointerStartY;
-    pointerMoved = Math.max(pointerMoved, Math.hypot(dx, dy));
-    if (pointerMoved >= 4) {
-      angleY = startAngle + dx * 0.35;
-      applyTrackTransform();
-    }
-  });
-
-  const finishDrag = (e) => {
-    if (!isDragging) return;
-    const totalMoved = Math.max(
-      pointerMoved,
-      Math.hypot((e.clientX ?? pointerStartX) - pointerStartX, (e.clientY ?? pointerStartY) - pointerStartY)
-    );
-    const targetCard = pressedCard || e.target?.closest?.(".cylinder-card");
-    isDragging = false;
-    pressedCard = null;
-
-    if (totalMoved < 8 && targetCard) {
-      openBigScreenLightbox(Number(targetCard.dataset.index));
-    }
-  };
-
-  window.addEventListener("pointerup", finishDrag);
-  window.addEventListener("pointercancel", () => {
-    isDragging = false;
-    pressedCard = null;
-  });
+      currentLayout = next;
+      renderTiltedGridBand(next);
+    });
+    resizeObserver.observe(cylinderViewport);
+  }
 
   document.getElementById("closeBigLightboxBtn")?.addEventListener("click", closeBigScreenLightbox);
   document.getElementById("prevLightboxBtn")?.addEventListener("click", (e) => {

@@ -30,7 +30,7 @@ export function spawnEmbers(count = 45, isConfetti = false) {
   const cx = emberCanvas.width / 2;
   const cy = emberCanvas.height / 2;
   const spreadX = Math.min(emberCanvas.width * 0.85, isConfetti ? 360 : 170);
-  const confettiColors = ["#38bdf8", "#fb7185", "#fbbf24", "#34d399", "#c084fc", "#f97316"];
+  const confettiColors = ["#e3af35", "#fafafa", "#fbbf24", "#a1a1aa", "#f59e0b", "#fde68a"];
 
   for (let i = 0; i < count; i++) {
     particles.push({
@@ -43,8 +43,8 @@ export function spawnEmbers(count = 45, isConfetti = false) {
       color: isConfetti
         ? confettiColors[Math.floor(Math.random() * confettiColors.length)]
         : Math.random() > 0.4
-          ? "#ff9e2c"
-          : "#ff4500",
+          ? "#e3af35"
+          : "#fbbf24",
       isConfetti
     });
   }
