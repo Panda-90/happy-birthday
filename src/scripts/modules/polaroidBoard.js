@@ -336,6 +336,26 @@ export function buildPolaroidBoard() {
   });
 }
 
+function showWishSyncToast(text, isError = false) {
+  if (!polaroidBoardArea) return;
+  let toast = document.getElementById("wishSyncToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "wishSyncToast";
+    toast.className =
+      "fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-full text-xs font-semibold shadow-lg pointer-events-none transition-opacity duration-300";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.style.background = isError ? "#9E2A3B" : "#633347";
+  toast.style.color = "#FFFAF1";
+  toast.style.opacity = "1";
+  window.clearTimeout(toast._hideTimer);
+  toast._hideTimer = window.setTimeout(() => {
+    toast.style.opacity = "0";
+  }, isError ? 6000 : 2800);
+}
+
 function getMergedCustomButterflies() {
   const existingIds = new Set();
   return [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
@@ -390,7 +410,10 @@ async function initWishWallCloudSync() {
           }
           renderCustomButterfliesOnly();
         },
-        (err) => console.error("Wish Wall Firestore snapshot error:", err)
+        (err) => {
+          console.error("Wish Wall Firestore snapshot error:", err);
+          showWishSyncToast(`Sync read failed: ${err?.code || err?.message || "check Firestore rules"}`, true);
+        }
       );
 
       if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
@@ -402,6 +425,7 @@ async function initWishWallCloudSync() {
       return;
     } catch (err) {
       console.error("Wish Wall Firebase sync skipped:", err);
+      showWishSyncToast(`Auth failed: ${err?.code || err?.message || "enable Anonymous Auth"}`, true);
     }
   }
 
@@ -443,9 +467,11 @@ async function saveWishToCloud(newButterfly) {
         type: "butterfly",
         timestamp: newButterfly.createdAt || Date.now()
       });
+      showWishSyncToast("Butterfly wish synced live to all devices 🦋");
       return;
     } catch (err) {
       console.error("Could not save Wish Wall butterfly to Firestore:", err);
+      showWishSyncToast(`Cloud save failed: ${err?.code || err?.message || "check Firestore rules"}`, true);
     }
   }
 
