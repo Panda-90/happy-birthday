@@ -13,41 +13,11 @@ let wishDb = null;
 let wishAuth = null;
 let wishUser = null;
 let cloudButterflies = [];
+let hasCloudSnapshot = false;
 let jsonBinPoller = 0;
 let pinnedButterflyId = null;
 
-const PRESET_BUTTERFLIES = [
-  {
-    id: "preset-1",
-    x: 38,
-    y: 20,
-    color1: "#93c5fd",
-    color2: "#3b82f6",
-    delay: "0s",
-    sender: "Day One",
-    message: "To endless late-night talks and zero-judgment chaos—Happy Birthday, Bestie! 🎂✨"
-  },
-  {
-    id: "preset-2",
-    x: 42,
-    y: 46,
-    color1: "#f9a8d4",
-    color2: "#ec4899",
-    delay: "1.4s",
-    sender: "Partner in Crime",
-    message: "No matter how wild the plan is, you're always my first call. Keep shining, legend! 🔥🙌"
-  },
-  {
-    id: "preset-3",
-    x: 39,
-    y: 70,
-    color1: "#fcd34d",
-    color2: "#f59e0b",
-    delay: "2.3s",
-    sender: "Bestie Squad",
-    message: "Another year older, still the most iconic person in the room. Have the best one yet! 🥳💫"
-  }
-];
+const PRESET_BUTTERFLIES = [];
 
 let polaroidBoardArea;
 let customWishModal;
@@ -357,8 +327,9 @@ function showWishSyncToast(text, isError = false) {
 }
 
 function getMergedCustomButterflies() {
+  const source = hasCloudSnapshot ? cloudButterflies : [...cloudButterflies, ...loadCustomWishes()];
   const existingIds = new Set();
-  return [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
+  return source.filter((b) => {
     const key = b?.clientId || b?.id;
     if (!b || !b.message || !key || existingIds.has(key)) return false;
     existingIds.add(key);
@@ -404,10 +375,9 @@ async function initWishWallCloudSync() {
               list.push({ ...d, id: docSnap.id });
             }
           });
+          hasCloudSnapshot = true;
           cloudButterflies = list;
-          if (list.length) {
-            saveCustomWishes(list);
-          }
+          saveCustomWishes(list);
           renderCustomButterfliesOnly();
         },
         (err) => {
