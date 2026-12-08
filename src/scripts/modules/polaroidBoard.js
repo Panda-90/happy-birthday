@@ -1,8 +1,18 @@
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
 import { PHOTO_GALLERY } from "../config/state.js";
 import { bindModalBackdropClose, closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
 import { destroyWishShader, mountWishShader } from "./atcShaderSection.js";
 
 const WISH_STORAGE_KEY = "bestie_wish_wall_butterflies_v1";
+const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-bestie-guestbook";
+
+let wishDb = null;
+let wishUser = null;
+let cloudButterflies = [];
+let jsonBinPoller = 0;
 
 const PRESET_BUTTERFLIES = [
   {
@@ -315,10 +325,135 @@ export function buildPolaroidBoard() {
     polaroidBoardArea.appendChild(card);
   });
 
-  const allButterflies = [...PRESET_BUTTERFLIES, ...loadCustomWishes()];
+  const existingIds = new Set();
+  const mergedCustom = [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
+    if (!b || !b.message || existingIds.has(b.id)) return false;
+    existingIds.add(b.id);
+    return true;
+  });
+
+  const allButterflies = [...PRESET_BUTTERFLIES, ...mergedCustom];
   allButterflies.forEach((b) => {
     polaroidBoardArea.appendChild(createButterflyNode(b));
   });
+}
+
+function renderCustomButterfliesOnly() {
+  if (!polaroidBoardArea) return;
+  polaroidBoardArea.querySelectorAll(".butterfly-node").forEach((el) => el.remove());
+  const seen = new Set();
+  const mergedCustom = [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
+    if (!b || !b.message || seen.has(b.id)) return false;
+    seen.add(b.id);
+    return true;
+  });
+  [...PRESET_BUTTERFLIES, ...mergedCustom].forEach((b) => {
+    polaroidBoardArea.appendChild(createButterflyNode(b));
+  });
+}
+
+async function initWishWallCloudSync() {
+  // Option 1: Firebase Firestore (real-time live sync across all devices)
+  if (typeof window.__firebase_config !== "undefined" && window.__firebase_config) {
+    try {
+      const firebaseConfig =
+        typeof window.__firebase_config === "string"
+          ? JSON.parse(window.__firebase_config)
+          : window.__firebase_config;
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      wishDb = getFirestore(app);
+
+      if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
+        const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
+        wishUser = cred.user;
+      } else {
+        const cred = await signInAnonymously(auth);
+        wishUser = cred.user;
+      }
+
+      if (wishUser) {
+        const col = collection(wishDb, "wishes");
+        onSnapshot(
+          col,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              const d = docSnap.data();
+              if (d && d.type === "butterfly" && d.message) {
+                list.push({ id: docSnap.id, ...d });
+              }
+            });
+            cloudButterflies = list;
+            saveCustomWishes(list);
+            renderCustomButterfliesOnly();
+          },
+          (err) => console.error("Wish Wall Firestore snapshot error:", err)
+        );
+      }
+      return;
+    } catch (err) {
+      console.error("Wish Wall Firebase sync skipped:", err);
+    }
+  }
+
+  // Option 2: JSONBin.io (pure hosted JSON sync without backend server)
+  const jb = window.__jsonbin_config;
+  if (jb && jb.binId && jb.accessKey) {
+    const fetchJsonBin = async () => {
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${jb.binId}/latest`, {
+          headers: { "X-Access-Key": jb.accessKey }
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const list = Array.isArray(json?.record?.butterflies) ? json.record.butterflies : [];
+        cloudButterflies = list;
+        saveCustomWishes(list);
+        renderCustomButterfliesOnly();
+      } catch (err) {
+        console.error("JSONBin fetch error:", err);
+      }
+    };
+
+    await fetchJsonBin();
+    window.clearInterval(jsonBinPoller);
+    jsonBinPoller = window.setInterval(fetchJsonBin, 8000);
+  }
+}
+
+async function saveWishToCloud(newButterfly) {
+  if (wishDb && wishUser) {
+    try {
+      const col = collection(wishDb, "wishes");
+      await addDoc(col, {
+        ...newButterfly,
+        type: "butterfly",
+        timestamp: newButterfly.createdAt || Date.now()
+      });
+      return;
+    } catch (err) {
+      console.error("Could not save Wish Wall butterfly to Firestore:", err);
+    }
+  }
+
+  const jb = window.__jsonbin_config;
+  if (jb && jb.binId && jb.accessKey) {
+    try {
+      const next = [...cloudButterflies, newButterfly];
+      cloudButterflies = next;
+      await fetch(`https://api.jsonbin.io/v3/b/${jb.binId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Access-Key": jb.accessKey
+        },
+        body: JSON.stringify({ butterflies: next })
+      });
+    } catch (err) {
+      console.error("Could not save Wish Wall butterfly to JSONBin:", err);
+    }
+  }
 }
 
 export function initPolaroidBoard() {
@@ -331,6 +466,7 @@ export function initPolaroidBoard() {
   wishWallLightboxCounter = document.getElementById("wishWallLightboxCounter");
 
   buildPolaroidBoard();
+  initWishWallCloudSync();
 
   polaroidBoardArea?.addEventListener("click", (e) => {
     if (!e.target.closest(".butterfly-node")) {
@@ -401,7 +537,7 @@ export function initPolaroidBoard() {
   document.getElementById("cancelCustomWishBtn")?.addEventListener("click", () => closeFlexModal(customWishModal));
   bindModalBackdropClose(customWishModal);
 
-  document.getElementById("customWishForm")?.addEventListener("submit", (e) => {
+  document.getElementById("customWishForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const message = wishMessageInput?.value.trim();
     if (!message) return;
@@ -411,11 +547,12 @@ export function initPolaroidBoard() {
       id: `custom-${Date.now()}`,
       x: Math.round(10 + Math.random() * 74),
       y: Math.round(12 + Math.random() * 64),
-      color1: "#fde68a",
-      color2: "#e3af35",
+      color1: "#EDB2C6",
+      color2: "#633347",
       delay: `${(Math.random() * 2.5).toFixed(2)}s`,
       sender,
       message,
+      createdAt: Date.now(),
       isCustom: true
     };
 
@@ -432,5 +569,7 @@ export function initPolaroidBoard() {
     if (wishSenderInput) wishSenderInput.value = "";
     if (wishMessageInput) wishMessageInput.value = "";
     closeFlexModal(customWishModal);
+
+    await saveWishToCloud(newButterfly);
   });
 }

@@ -1,4 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -71,8 +71,12 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
 
   if (db && currentUser) {
     try {
-      const wishesCol = collection(db, "artifacts", appId, "public", "data", "visitor_wishes");
-      await addDoc(wishesCol, newWish);
+      const wishesCol = collection(db, "wishes");
+      await addDoc(wishesCol, {
+        ...newWish,
+        type: "guestbook",
+        timestamp: newWish.createdAt || Date.now()
+      });
     } catch (err) {
       console.error("Could not sync wish to cloud:", err);
     }
@@ -98,8 +102,11 @@ export async function initGuestbook() {
   }
 
   try {
-    const firebaseConfig = JSON.parse(window.__firebase_config);
-    const app = initializeApp(firebaseConfig);
+    const firebaseConfig =
+      typeof window.__firebase_config === "string"
+        ? JSON.parse(window.__firebase_config)
+        : window.__firebase_config;
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
     const auth = getAuth(app);
     db = getFirestore(app);
 
@@ -113,22 +120,23 @@ export async function initGuestbook() {
 
     if (!currentUser) return;
 
-    const wishesCol = collection(db, "artifacts", appId, "public", "data", "visitor_wishes");
+    const wishesCol = collection(db, "wishes");
     onSnapshot(
       wishesCol,
       (snapshot) => {
         const cloudWishes = [];
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
-          if (data && data.sender && data.text) {
+          if (data && data.type === "guestbook" && data.sender && data.text) {
             cloudWishes.push({
               id: docSnap.id,
               sender: data.sender,
               text: data.text,
-              createdAt: data.createdAt || 0
+              createdAt: data.createdAt || data.timestamp || 0
             });
           }
         });
+        cloudWishes.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
         const merged = [...DEFAULT_SEED_WISHES, ...cloudWishes];
         setVisitorWishes(merged);
