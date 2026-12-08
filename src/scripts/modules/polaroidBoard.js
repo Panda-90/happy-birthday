@@ -10,9 +10,11 @@ const WISH_STORAGE_KEY = "bestie_wish_wall_butterflies_v1";
 const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-bestie-guestbook";
 
 let wishDb = null;
+let wishAuth = null;
 let wishUser = null;
 let cloudButterflies = [];
 let jsonBinPoller = 0;
+let pinnedButterflyId = null;
 
 const PRESET_BUTTERFLIES = [
   {
@@ -83,32 +85,24 @@ function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-      { caption: "Partner in Crime 🤜🤛", x: 5, y: 2, rot: -6, img: PHOTO_GALLERY[8] },
-      { caption: "Day One 🌟", x: 53, y: 3, rot: 5, img: PHOTO_GALLERY[9] },
-      { caption: "Chaos Buddy 🎉", x: 6, y: 18, rot: 4, img: PHOTO_GALLERY[10] },
-      { caption: "Vibe Check ✨", x: 52, y: 19, rot: -5, img: PHOTO_GALLERY[11] },
-      { caption: "Pure Gold 🙌", x: 5, y: 34, rot: -4, img: PHOTO_GALLERY[12] },
-      { caption: "Legend 🔥", x: 53, y: 35, rot: 6, img: PHOTO_GALLERY[13] },
-      { caption: "Iconic 🥳", x: 6, y: 50, rot: 5, img: PHOTO_GALLERY[14] },
-      { caption: "Bestie Forever 💫", x: 52, y: 51, rot: -4, img: PHOTO_GALLERY[15] },
-      { caption: "Core Memory ⚡", x: 5, y: 66, rot: -5, img: PHOTO_GALLERY[16] },
-      { caption: "Ride or Die 🚀", x: 53, y: 67, rot: 4, img: PHOTO_GALLERY[17] },
-      { caption: "Unstoppable 💥", x: 6, y: 81, rot: 5, img: PHOTO_GALLERY[18] },
-      { caption: "Main Character 👑", x: 52, y: 82, rot: -6, img: PHOTO_GALLERY[19] }
+      { caption: "Partner in Crime 🤜🤛", x: 5, y: 2, rot: -6, img: PHOTO_GALLERY[20] },
+      { caption: "Day One 🌟", x: 53, y: 3, rot: 5, img: PHOTO_GALLERY[21] },
+      { caption: "Chaos Buddy 🎉", x: 6, y: 23, rot: 4, img: PHOTO_GALLERY[22] },
+      { caption: "Vibe Check ✨", x: 52, y: 24, rot: -5, img: PHOTO_GALLERY[23] },
+      { caption: "Pure Gold 🙌", x: 5, y: 44, rot: -4, img: PHOTO_GALLERY[24] },
+      { caption: "Legend 🔥", x: 53, y: 45, rot: 6, img: PHOTO_GALLERY[25] },
+      { caption: "Iconic 🥳", x: 6, y: 65, rot: 5, img: PHOTO_GALLERY[26] },
+      { caption: "Bestie Forever 💫", x: 52, y: 66, rot: -4, img: PHOTO_GALLERY[27] }
     ]
     : [
-      { caption: "Partner in Crime 🤜🤛", x: 4, y: 4, rot: -7, img: PHOTO_GALLERY[8] },
-      { caption: "Day One 🌟", x: 28, y: 3, rot: 4, img: PHOTO_GALLERY[9] },
-      { caption: "Chaos Buddy 🎉", x: 54, y: 5, rot: -5, img: PHOTO_GALLERY[10] },
-      { caption: "Vibe Check ✨", x: 78, y: 4, rot: 6, img: PHOTO_GALLERY[11] },
-      { caption: "Pure Gold 🙌", x: 6, y: 35, rot: 5, img: PHOTO_GALLERY[12] },
-      { caption: "Legend 🔥", x: 29, y: 37, rot: -6, img: PHOTO_GALLERY[13] },
-      { caption: "Iconic 🥳", x: 53, y: 35, rot: 4, img: PHOTO_GALLERY[14] },
-      { caption: "Bestie Forever 💫", x: 77, y: 36, rot: -5, img: PHOTO_GALLERY[15] },
-      { caption: "Core Memory ⚡", x: 5, y: 66, rot: -4, img: PHOTO_GALLERY[16] },
-      { caption: "Ride or Die 🚀", x: 28, y: 67, rot: 5, img: PHOTO_GALLERY[17] },
-      { caption: "Unstoppable 💥", x: 54, y: 65, rot: -6, img: PHOTO_GALLERY[18] },
-      { caption: "Main Character 👑", x: 78, y: 66, rot: 4, img: PHOTO_GALLERY[19] }
+      { caption: "Partner in Crime 🤜🤛", x: 5, y: 6, rot: -7, img: PHOTO_GALLERY[20] },
+      { caption: "Day One 🌟", x: 29, y: 5, rot: 4, img: PHOTO_GALLERY[21] },
+      { caption: "Chaos Buddy 🎉", x: 53, y: 7, rot: -5, img: PHOTO_GALLERY[22] },
+      { caption: "Vibe Check ✨", x: 76, y: 6, rot: 6, img: PHOTO_GALLERY[23] },
+      { caption: "Pure Gold 🙌", x: 6, y: 48, rot: 5, img: PHOTO_GALLERY[24] },
+      { caption: "Legend 🔥", x: 29, y: 50, rot: -6, img: PHOTO_GALLERY[25] },
+      { caption: "Iconic 🥳", x: 53, y: 48, rot: 4, img: PHOTO_GALLERY[26] },
+      { caption: "Bestie Forever 💫", x: 76, y: 49, rot: -5, img: PHOTO_GALLERY[27] }
     ];
 }
 
@@ -199,6 +193,8 @@ function createButterflyNode(b) {
     </div>
   `;
 
+  node.dataset.wishId = b.clientId || b.id || "";
+
   const btn = node.querySelector(".butterfly-btn");
 
   node.addEventListener("pointerenter", (e) => {
@@ -222,11 +218,13 @@ function createButterflyNode(b) {
     if (pinnedButterflyNode === node) {
       node.classList.remove("is-open");
       pinnedButterflyNode = null;
+      pinnedButterflyId = null;
       return;
     }
     closeAllButterflyTooltips();
     node.classList.add("is-open");
     pinnedButterflyNode = node;
+    pinnedButterflyId = node.dataset.wishId || null;
   });
 
   return node;
@@ -338,17 +336,27 @@ export function buildPolaroidBoard() {
   });
 }
 
+function getMergedCustomButterflies() {
+  const existingIds = new Set();
+  return [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
+    const key = b?.clientId || b?.id;
+    if (!b || !b.message || !key || existingIds.has(key)) return false;
+    existingIds.add(key);
+    return true;
+  });
+}
+
 function renderCustomButterfliesOnly() {
   if (!polaroidBoardArea) return;
   polaroidBoardArea.querySelectorAll(".butterfly-node").forEach((el) => el.remove());
-  const seen = new Set();
-  const mergedCustom = [...cloudButterflies, ...loadCustomWishes()].filter((b) => {
-    if (!b || !b.message || seen.has(b.id)) return false;
-    seen.add(b.id);
-    return true;
-  });
-  [...PRESET_BUTTERFLIES, ...mergedCustom].forEach((b) => {
-    polaroidBoardArea.appendChild(createButterflyNode(b));
+  pinnedButterflyNode = null;
+  [...PRESET_BUTTERFLIES, ...getMergedCustomButterflies()].forEach((b) => {
+    const node = createButterflyNode(b);
+    if (pinnedButterflyId && node.dataset.wishId === pinnedButterflyId) {
+      node.classList.add("is-open");
+      pinnedButterflyNode = node;
+    }
+    polaroidBoardArea.appendChild(node);
   });
 }
 
@@ -361,35 +369,35 @@ async function initWishWallCloudSync() {
           ? JSON.parse(window.__firebase_config)
           : window.__firebase_config;
       const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-      const auth = getAuth(app);
+      wishAuth = getAuth(app);
       wishDb = getFirestore(app);
 
+      // Listen immediately (rules allow public read)
+      const col = collection(wishDb, "wishes");
+      onSnapshot(
+        col,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d && d.type === "butterfly" && d.message) {
+              list.push({ ...d, id: docSnap.id });
+            }
+          });
+          cloudButterflies = list;
+          if (list.length) {
+            saveCustomWishes(list);
+          }
+          renderCustomButterfliesOnly();
+        },
+        (err) => console.error("Wish Wall Firestore snapshot error:", err)
+      );
+
       if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
-        const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
+        const cred = await signInWithCustomToken(wishAuth, window.__initial_auth_token);
         wishUser = cred.user;
       } else {
-        const cred = await signInAnonymously(auth);
-        wishUser = cred.user;
-      }
-
-      if (wishUser) {
-        const col = collection(wishDb, "wishes");
-        onSnapshot(
-          col,
-          (snapshot) => {
-            const list = [];
-            snapshot.forEach((docSnap) => {
-              const d = docSnap.data();
-              if (d && d.type === "butterfly" && d.message) {
-                list.push({ id: docSnap.id, ...d });
-              }
-            });
-            cloudButterflies = list;
-            saveCustomWishes(list);
-            renderCustomButterfliesOnly();
-          },
-          (err) => console.error("Wish Wall Firestore snapshot error:", err)
-        );
+        wishUser = wishAuth.currentUser || (await signInAnonymously(wishAuth)).user;
       }
       return;
     } catch (err) {
@@ -423,11 +431,15 @@ async function initWishWallCloudSync() {
 }
 
 async function saveWishToCloud(newButterfly) {
-  if (wishDb && wishUser) {
+  if (wishDb) {
     try {
+      if (!wishUser && wishAuth) {
+        wishUser = wishAuth.currentUser || (await signInAnonymously(wishAuth)).user;
+      }
       const col = collection(wishDb, "wishes");
       await addDoc(col, {
         ...newButterfly,
+        clientId: newButterfly.id,
         type: "butterfly",
         timestamp: newButterfly.createdAt || Date.now()
       });
@@ -543,10 +555,12 @@ export function initPolaroidBoard() {
     if (!message) return;
 
     const sender = wishSenderInput?.value.trim() || "Bestie";
+    const clientId = `custom-${Date.now()}`;
     const newButterfly = {
-      id: `custom-${Date.now()}`,
-      x: Math.round(10 + Math.random() * 74),
-      y: Math.round(12 + Math.random() * 64),
+      id: clientId,
+      clientId,
+      x: Math.round(14 + Math.random() * 64),
+      y: Math.round(16 + Math.random() * 50),
       color1: "#EDB2C6",
       color2: "#633347",
       delay: `${(Math.random() * 2.5).toFixed(2)}s`,
@@ -565,6 +579,7 @@ export function initPolaroidBoard() {
     closeAllButterflyTooltips();
     node.classList.add("is-open");
     pinnedButterflyNode = node;
+    pinnedButterflyId = clientId;
 
     if (wishSenderInput) wishSenderInput.value = "";
     if (wishMessageInput) wishMessageInput.value = "";

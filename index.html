@@ -184,7 +184,7 @@
 
   <!-- ==================== SECTION 3: DRAGGABLE POLAROID MEMORY BOARD & WISH WALL ==================== -->
   <section id="sec-board"
-    class="relative w-full min-h-[100dvh] bg-[#F7F0E5] text-[#251D2B] flex flex-col justify-between pt-12 sm:pt-20 overflow-hidden border-t border-[rgba(37,29,43,0.1)]">
+    class="relative w-full h-[100dvh] max-h-[100dvh] bg-[#F7F0E5] text-[#251D2B] flex flex-col justify-between pt-8 sm:pt-12 pb-14 overflow-hidden border-t border-[rgba(37,29,43,0.1)]">
     <button id="openCustomWishBtn" type="button" aria-label="Add a Wish 🦋" title="Add a Wish 🦋"
       class="absolute top-8 right-4 sm:top-10 sm:right-8 md:right-14 z-[45] min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-[#FFFAF1] hover:bg-[#EFD9DC] hover:scale-105 active:scale-95 border border-[rgba(37,29,43,0.14)] hover:border-[#633347] shadow-[0_8px_22px_rgba(37,29,43,0.12)] transition cursor-pointer flex items-center justify-center">
       <svg width="22" height="20" viewBox="0 0 64 56" fill="none" aria-hidden="true">
@@ -208,54 +208,54 @@
       </div>
     </div>
 
-    <!-- Full-Screen Interactive Draggable Canvas Area -->
+    <!-- Full-Screen Non-Scrollable Interactive Draggable Canvas Area -->
     <div id="polaroidBoardArea"
-      class="relative flex-1 w-full min-h-[820px] sm:min-h-[76dvh] bg-[#F7F0E5] overflow-hidden">
+      class="relative flex-1 min-h-0 w-full bg-[#F7F0E5] overflow-hidden touch-none">
       <!-- Polaroid Cards & Fluttering Butterflies injected by JS -->
     </div>
 
     <!-- Custom Wish Butterfly Modal -->
     <div id="customWishModal"
-      class="fixed inset-0 z-[105] hidden items-center justify-center bg-[#09090b]/80 backdrop-blur-sm p-4"
+      class="fixed inset-0 z-[110] hidden items-center justify-center bg-[#251D2B]/70 backdrop-blur-sm p-4"
       role="dialog" aria-modal="true" aria-labelledby="customWishModalTitle">
       <div
-        class="relative w-full max-w-md rounded-2xl bg-[#101013] border border-white/[0.08] p-6 text-[#fafafa] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+        class="relative w-full max-w-md rounded-2xl bg-[#FFFAF1] border border-[rgba(37,29,43,0.14)] p-6 text-[#251D2B] shadow-[0_24px_60px_rgba(37,29,43,0.28)]">
         <button id="closeCustomWishModal" type="button" aria-label="Close wish modal"
-          class="absolute top-3 right-3 min-w-[44px] min-h-[44px] rounded-full bg-[#17171b] hover:bg-[#1c1c21] border border-white/[0.08] flex items-center justify-center text-[#fafafa] text-lg transition cursor-pointer">
+          class="absolute top-3 right-3 min-w-[44px] min-h-[44px] rounded-full bg-[#F7F0E5] hover:bg-[#EFD9DC] border border-[rgba(37,29,43,0.14)] flex items-center justify-center text-[#251D2B] text-lg transition cursor-pointer">
           ×
         </button>
 
-        <div class="flex items-center gap-2 text-[#e3af35] text-sm font-bold uppercase tracking-wider mb-2">
+        <div class="flex items-center gap-2 text-[#633347] text-xs font-bold uppercase tracking-wider mb-2">
           <span>🦋</span>
           <span>Wish Wall</span>
         </div>
-        <h4 id="customWishModalTitle" class="text-xl sm:text-2xl font-extrabold text-[#fafafa]">Add a Birthday Wish</h4>
-        <p class="text-sm text-[#a1a1aa] mt-1">Your wish spawns a golden butterfly on the board for everyone to catch.
+        <h4 id="customWishModalTitle" class="font-editorial text-xl sm:text-2xl font-bold text-[#251D2B]">Add a Birthday Wish</h4>
+        <p class="text-sm text-[#251D2B]/75 mt-1">Your wish spawns a butterfly on the board for everyone to catch.
         </p>
 
         <form id="customWishForm" class="mt-4 space-y-3.5">
           <div>
-            <label for="wishSenderInput" class="block text-xs font-semibold text-[#fafafa]/85 mb-1">Your Name
+            <label for="wishSenderInput" class="block text-xs font-semibold text-[#251D2B]/85 mb-1">Your Name
               (optional)</label>
             <input id="wishSenderInput" type="text" maxlength="24" placeholder="e.g., Bestie, Aayush..."
-              class="w-full min-h-[44px] rounded-xl bg-[#17171b] border border-white/[0.08] px-3.5 py-2 text-[#fafafa] placeholder-[#a1a1aa]/60 focus:outline-none focus:border-[#e3af35]" />
+              class="w-full min-h-[44px] rounded-xl bg-[#F7F0E5] border border-[rgba(37,29,43,0.16)] px-3.5 py-2 text-[#251D2B] placeholder-[#251D2B]/45 focus:outline-none focus:border-[#633347]" />
           </div>
 
           <div>
-            <label for="wishMessageInput" class="block text-xs font-semibold text-[#fafafa]/85 mb-1">Your Birthday
+            <label for="wishMessageInput" class="block text-xs font-semibold text-[#251D2B]/85 mb-1">Your Birthday
               Wish</label>
             <textarea id="wishMessageInput" rows="3" maxlength="180" required
               placeholder="Write a sweet, funny, or chaotic birthday wish..."
-              class="w-full rounded-xl bg-[#17171b] border border-white/[0.08] px-3.5 py-2.5 text-[#fafafa] placeholder-[#a1a1aa]/60 focus:outline-none focus:border-[#e3af35] leading-relaxed"></textarea>
+              class="w-full rounded-xl bg-[#F7F0E5] border border-[rgba(37,29,43,0.16)] px-3.5 py-2.5 text-[#251D2B] placeholder-[#251D2B]/45 focus:outline-none focus:border-[#633347] leading-relaxed"></textarea>
           </div>
 
           <div class="flex items-center justify-end gap-2.5 pt-1">
             <button id="cancelCustomWishBtn" type="button"
-              class="min-h-[44px] px-4 py-2 rounded-full bg-[#17171b] hover:bg-[#1c1c21] border border-white/[0.08] text-xs font-bold text-[#fafafa] transition cursor-pointer">
+              class="min-h-[44px] px-4 py-2 rounded-full bg-[#F7F0E5] hover:bg-[#EFD9DC] border border-[rgba(37,29,43,0.14)] text-xs font-bold text-[#251D2B] transition cursor-pointer">
               Cancel
             </button>
             <button type="submit"
-              class="min-h-[44px] px-5 py-2 rounded-full bg-[#e3af35] hover:brightness-110 active:scale-95 text-[#09090b] text-xs font-extrabold shadow-md transition cursor-pointer">
+              class="min-h-[44px] px-5 py-2 rounded-full bg-[#633347] hover:brightness-110 active:scale-95 text-[#FFFAF1] text-xs font-bold shadow-md transition cursor-pointer">
               Confirm 🦋
             </button>
           </div>
