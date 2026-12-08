@@ -18,7 +18,21 @@ export const PHOTO_GALLERY = [
   "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.15%20AM%20(1).jpeg",
   "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.16%20AM.jpeg",
   "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.17%20AM.jpeg",
-  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.18%20AM.jpeg"
+  "./assets/images/WhatsApp%20Image%202026-12-02%20at%203.12.18%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%202.13.11%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%202.14.53%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%202.15.13%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%202.15.34%20AM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.08%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.19%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.20%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.23%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.24%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.24%20PM%20(1).jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.25%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.25%20PM%20(1).jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.26%20PM.jpeg",
+  "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.29%20PM.jpeg"
 ];
 
 export const APP_STATE = {

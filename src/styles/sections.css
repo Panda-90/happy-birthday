@@ -1,13 +1,11 @@
 /* ================= SECTION 1: THEATER CURTAINS & CANDLE BURN ================= */
 .curtain-panel {
-  background: repeating-linear-gradient(
-    90deg,
-    #141008 0px,
-    #241c0d 18px,
-    #352812 32px,
-    #1c160a 48px,
-    #0e0b06 60px
-  );
+  background: repeating-linear-gradient(90deg,
+      #141008 0px,
+      #241c0d 18px,
+      #352812 32px,
+      #1c160a 48px,
+      #0e0b06 60px);
   box-shadow: inset 0 0 60px rgba(9, 9, 11, 0.88);
   transition: transform 1.65s cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -95,7 +93,7 @@
   border: 1px solid var(--border);
   padding: 6px 6px 22px 6px;
   border-radius: var(--radius);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(37, 29, 43, 0.12), 0 2px 6px rgba(37, 29, 43, 0.08);
   cursor: grab;
   transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
   touch-action: none;
@@ -122,8 +120,8 @@
 @media (hover: hover) {
   .polaroid-draggable:hover {
     z-index: 60 !important;
-    border-color: var(--ring);
-    box-shadow: 0 20px 42px rgba(227, 175, 53, 0.28), 0 8px 20px rgba(0, 0, 0, 0.55);
+    border-color: #633347;
+    box-shadow: 0 20px 40px rgba(99, 51, 71, 0.22), 0 8px 18px rgba(37, 29, 43, 0.14);
   }
 
   .polaroid-draggable:hover img {
@@ -133,8 +131,8 @@
 
 .polaroid-draggable:active {
   cursor: grabbing;
-  border-color: var(--ring);
-  box-shadow: 0 24px 48px rgba(227, 175, 53, 0.25);
+  border-color: #633347;
+  box-shadow: 0 22px 44px rgba(99, 51, 71, 0.24);
 }
 
 .butterfly-node {
@@ -175,12 +173,12 @@
   position: absolute;
   width: 224px;
   max-width: 68vw;
-  background: rgba(16, 16, 19, 0.96);
-  color: var(--foreground);
-  border: 1px solid rgba(227, 175, 53, 0.6);
+  background: rgba(255, 250, 241, 0.98);
+  color: #251D2B;
+  border: 1px solid rgba(99, 51, 71, 0.28);
   border-radius: 0.75rem;
   padding: 0.65rem 0.8rem;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 18px rgba(227, 175, 53, 0.22);
+  box-shadow: 0 14px 32px rgba(37, 29, 43, 0.16), 0 0 0 1px rgba(237, 178, 198, 0.35);
   backdrop-filter: blur(10px);
   pointer-events: none;
   opacity: 0;
@@ -212,8 +210,8 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
-  background: radial-gradient(120% 80% at 50% 35%, #17171b 0%, #101013 55%, #09090b 100%);
-  color: #fafafa;
+  background: radial-gradient(120% 80% at 50% 35%, #FFFAF1 0%, #F7F0E5 60%, #EFD9DC 100%);
+  color: #251D2B;
   outline: none;
   user-select: none;
   -webkit-user-select: none;
@@ -221,7 +219,7 @@
 }
 
 .jsc-root:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(227, 175, 53, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(99, 51, 71, 0.45);
 }
 
 .jsc-top {
@@ -246,23 +244,24 @@
   width: clamp(40px, 3.4cqi, 46px);
   height: clamp(40px, 3.4cqi, 46px);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(37, 29, 43, 0.14);
   padding: 0;
   cursor: pointer;
-  color: #fafafa;
-  background: rgba(23, 23, 27, 0.85);
+  color: #251D2B;
+  background: rgba(255, 250, 241, 0.92);
   transition: background 0.2s, border-color 0.2s;
 }
 
 .jsc-chip:hover {
-  background: #1c1c21;
-  border-color: rgba(227, 175, 53, 0.45);
+  background: #FFFAF1;
+  border-color: #633347;
 }
 
 .jsc-chip[aria-pressed="true"] {
-  border-color: #e3af35;
-  color: #e3af35;
-  box-shadow: 0 0 16px rgba(227, 175, 53, 0.22);
+  border-color: #633347;
+  background: #633347;
+  color: #FFFAF1;
+  box-shadow: 0 6px 16px rgba(99, 51, 71, 0.22);
 }
 
 .jsc-chip svg {
@@ -282,11 +281,12 @@
 
 .jsc-title {
   margin: 0;
+  font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(24px, 3cqi, 44px);
+  font-size: clamp(26px, 3.1cqi, 44px);
   letter-spacing: -0.01em;
   line-height: 1.1;
-  color: #fafafa;
+  color: #251D2B;
 }
 
 .jsc-meta {
@@ -294,9 +294,9 @@
   align-items: center;
   gap: 0.45em;
   margin-top: 0.55em;
-  font-size: clamp(11px, 1cqi, 14px);
+  font-size: clamp(12px, 1.05cqi, 15px);
   font-weight: 600;
-  color: #e3af35;
+  color: #633347;
 }
 
 .jsc-meta svg {
@@ -322,8 +322,8 @@
   width: calc(var(--jsc-w) * 1.55);
   height: calc(var(--jsc-h) * 0.62);
   transform: translate(-50%, calc(var(--jsc-h) * 0.2));
-  background: #000000;
-  opacity: 0.65;
+  background: #251D2B;
+  opacity: 0.16;
   filter: blur(calc(var(--jsc-w) * 0.03));
   border-radius: calc(var(--jsc-w) * 0.04);
   pointer-events: none;
@@ -385,11 +385,11 @@
   pointer-events: none;
 }
 
-.jsc-page[data-side="l"] > .jsc-sheet {
+.jsc-page[data-side="l"]>.jsc-sheet {
   left: 0;
 }
 
-.jsc-page[data-side="r"] > .jsc-sheet {
+.jsc-page[data-side="r"]>.jsc-sheet {
   left: calc(var(--jsc-w) * -0.5);
 }
 
@@ -529,19 +529,19 @@
   width: clamp(44px, 3.6cqi, 52px);
   height: clamp(44px, 3.6cqi, 52px);
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(37, 29, 43, 0.14);
   padding: 0;
   cursor: pointer;
-  color: #fafafa;
-  background: #17171b;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  color: #251D2B;
+  background: #FFFAF1;
+  box-shadow: 0 6px 16px rgba(37, 29, 43, 0.12);
   transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s, background 0.2s;
 }
 
 .jsc-btn:hover {
   transform: translateY(-2px);
-  border-color: rgba(227, 175, 53, 0.65);
-  background: #1c1c21;
+  border-color: #633347;
+  background: #EFD9DC;
 }
 
 .jsc-btn:active {
@@ -554,19 +554,19 @@
 }
 
 .jsc-btn-accent {
-  background: #e3af35;
-  color: #09090b;
-  border-color: #e3af35;
+  background: #633347;
+  color: #FFFAF1;
+  border-color: #633347;
 }
 
 .jsc-btn-accent:hover {
-  background: #eab949;
-  border-color: #eab949;
+  background: #773E56;
+  border-color: #773E56;
 }
 
 .jsc-chip:focus-visible,
 .jsc-btn:focus-visible {
-  outline: 2px solid #e3af35;
+  outline: 2px solid #633347;
   outline-offset: 3px;
 }
 
@@ -580,6 +580,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .jsc-btn,
   .jsc-chip {
     transition: none;
@@ -617,23 +618,24 @@
   }
 }
 
-/* ================= SECTION 6: IPHONE SURPRISE ================= */
+/* ================= SECTION 6: IPHONE SURPRISE (DEEP INK) ================= */
 .iphone-backdrop {
-  background: radial-gradient(circle at 50% 20%, rgba(227, 175, 53, 0.16), transparent 55%),
-    linear-gradient(155deg, #09090b 0%, #17171b 55%, #101013 100%);
+  background: radial-gradient(circle at 50% 18%, rgba(237, 178, 198, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 82%, rgba(99, 51, 71, 0.32), transparent 50%),
+    #251D2B;
 }
 
 .gold-chat-bubble {
-  background: linear-gradient(135deg, #e3af35 0%, #c8911d 100%);
-  color: #09090b;
-  box-shadow: 0 6px 18px rgba(227, 175, 53, 0.25);
+  background: linear-gradient(135deg, #633347 0%, #7d415a 100%);
+  color: #FFFAF1;
+  box-shadow: 0 6px 18px rgba(37, 29, 43, 0.35);
 }
 
 .visitor-chat-bubble {
-  background: linear-gradient(135deg, #1c1c21 0%, #17171b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #fafafa;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: #33293B;
+  border: 1px solid rgba(237, 178, 198, 0.22);
+  color: #FFFAF1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 /* ================= SECTION 3.5: 3D STELLAR CARD GALLERY ================= */
@@ -653,8 +655,8 @@
   left: 50%;
   top: 50%;
   border-radius: 9999px;
-  border: 1px solid rgba(227, 175, 53, 0.22);
-  box-shadow: 0 0 24px rgba(227, 175, 53, 0.08), inset 0 0 24px rgba(227, 175, 53, 0.06);
+  border: 1px solid rgba(99, 51, 71, 0.24);
+  box-shadow: 0 0 24px rgba(237, 178, 198, 0.22), inset 0 0 24px rgba(99, 51, 71, 0.06);
   pointer-events: none;
   transform-style: preserve-3d;
 }
@@ -671,14 +673,14 @@
 }
 
 .stellar-card:active {
-  border-color: var(--ring);
-  box-shadow: 0 0 28px rgba(227, 175, 53, 0.6);
+  border-color: #633347;
+  box-shadow: 0 0 28px rgba(99, 51, 71, 0.35);
 }
 
 @media (hover: hover) {
   .stellar-card:hover {
-    border-color: var(--ring);
-    box-shadow: 0 0 28px rgba(227, 175, 53, 0.65);
+    border-color: #633347;
+    box-shadow: 0 0 28px rgba(99, 51, 71, 0.35);
   }
 
   .stellar-card:hover img {

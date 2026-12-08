@@ -80,8 +80,8 @@ function renderStellarStarfield(time) {
     const sy = cy + s.y * scale;
     if (sx < 0 || sx > w || sy < 0 || sy > h) return;
 
-    const alpha = (0.3 + 0.7 * Math.abs(Math.sin(time * 0.0014 + s.phase))) * Math.min(1, (950 - s.z) / 300);
-    stellarCtx.fillStyle = s.phase > 5.2 ? `rgba(227, 175, 53, ${alpha})` : `rgba(250, 250, 250, ${alpha})`;
+    const alpha = (0.35 + 0.65 * Math.abs(Math.sin(time * 0.0014 + s.phase))) * Math.min(1, (950 - s.z) / 300);
+    stellarCtx.fillStyle = s.phase > 5.2 ? `rgba(99, 51, 71, ${alpha * 0.65})` : `rgba(237, 178, 198, ${alpha * 0.85})`;
     stellarCtx.beginPath();
     stellarCtx.arc(sx, sy, Math.max(0.4, s.r * scale), 0, Math.PI * 2);
     stellarCtx.fill();
@@ -107,9 +107,14 @@ function updateFavoriteUi() {
   stellarFavBtn?.classList.toggle("scale-110", isFav);
 }
 
+function getStellarPhotos() {
+  return PHOTO_GALLERY.slice(14, 34);
+}
+
 function openStellarModal(idx) {
+  const photos = getStellarPhotos();
   activeCardIdx = idx;
-  const src = PHOTO_GALLERY[idx % PHOTO_GALLERY.length];
+  const src = photos[idx % photos.length];
   const title = STELLAR_TITLES[idx % STELLAR_TITLES.length];
 
   if (stellarModalImg) {
@@ -158,10 +163,11 @@ export function buildStellarGallery() {
     stellarWorld.appendChild(ring);
   });
 
-  const numCards = PHOTO_GALLERY.length;
+  const stellarPhotos = getStellarPhotos();
+  const numCards = stellarPhotos.length;
   const goldenRatio = (1 + Math.sqrt(5)) / 2;
 
-  PHOTO_GALLERY.forEach((src, i) => {
+  stellarPhotos.forEach((src, i) => {
     const y = 1 - (i / Math.max(1, numCards - 1)) * 2;
     const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = (2 * Math.PI * i) / goldenRatio;
@@ -175,17 +181,17 @@ export function buildStellarGallery() {
     const title = STELLAR_TITLES[i % STELLAR_TITLES.length];
     const card = document.createElement("div");
     card.className =
-      "stellar-card w-24 sm:w-32 rounded-xl overflow-hidden bg-[#101013] border border-white/[0.08] p-1.5 sm:p-2 shadow-[0_14px_32px_rgba(0,0,0,0.75)] select-none";
+      "stellar-card w-24 sm:w-32 rounded-xl overflow-hidden bg-[#FFFAF1] border border-[rgba(37,29,43,0.14)] p-1.5 sm:p-2 shadow-[0_10px_24px_rgba(37,29,43,0.14)] select-none";
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-label", `Inspect memory: ${title}`);
     card.style.transform = `translate3d(${px - halfW}px, ${py - halfH}px, ${pz}px) rotateY(${ry.toFixed(1)}deg)`;
 
     card.innerHTML = `
-      <div class="w-full h-24 sm:h-32 rounded-lg overflow-hidden bg-[#17171b] pointer-events-none">
+      <div class="w-full h-24 sm:h-32 rounded-lg overflow-hidden bg-[#F7F0E5] pointer-events-none">
         <img src="${src}" alt="${escapeHtml(title)}" loading="lazy" draggable="false" class="w-full h-full object-cover" />
       </div>
-      <p class="text-[10px] sm:text-xs font-medium text-[#fafafa] text-center truncate mt-1.5 pointer-events-none">${escapeHtml(title)}</p>
+      <p class="text-[10px] sm:text-xs font-medium text-[#251D2B] text-center truncate mt-1.5 pointer-events-none">${escapeHtml(title)}</p>
     `;
 
     card.addEventListener("pointerenter", (e) => {

@@ -73,33 +73,33 @@ function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
   return isMobile
     ? [
-        { caption: "Partner in Crime 🤜🤛", x: 5, y: 2, rot: -6, img: PHOTO_GALLERY[8] },
-        { caption: "Day One 🌟", x: 53, y: 3, rot: 5, img: PHOTO_GALLERY[9] },
-        { caption: "Chaos Buddy 🎉", x: 6, y: 18, rot: 4, img: PHOTO_GALLERY[10] },
-        { caption: "Vibe Check ✨", x: 52, y: 19, rot: -5, img: PHOTO_GALLERY[11] },
-        { caption: "Pure Gold 🙌", x: 5, y: 34, rot: -4, img: PHOTO_GALLERY[12] },
-        { caption: "Legend 🔥", x: 53, y: 35, rot: 6, img: PHOTO_GALLERY[13] },
-        { caption: "Iconic 🥳", x: 6, y: 50, rot: 5, img: PHOTO_GALLERY[14] },
-        { caption: "Bestie Forever 💫", x: 52, y: 51, rot: -4, img: PHOTO_GALLERY[15] },
-        { caption: "Core Memory ⚡", x: 5, y: 66, rot: -5, img: PHOTO_GALLERY[16] },
-        { caption: "Ride or Die 🚀", x: 53, y: 67, rot: 4, img: PHOTO_GALLERY[17] },
-        { caption: "Unstoppable 💥", x: 6, y: 81, rot: 5, img: PHOTO_GALLERY[18] },
-        { caption: "Main Character 👑", x: 52, y: 82, rot: -6, img: PHOTO_GALLERY[19] }
-      ]
+      { caption: "Partner in Crime 🤜🤛", x: 5, y: 2, rot: -6, img: PHOTO_GALLERY[8] },
+      { caption: "Day One 🌟", x: 53, y: 3, rot: 5, img: PHOTO_GALLERY[9] },
+      { caption: "Chaos Buddy 🎉", x: 6, y: 18, rot: 4, img: PHOTO_GALLERY[10] },
+      { caption: "Vibe Check ✨", x: 52, y: 19, rot: -5, img: PHOTO_GALLERY[11] },
+      { caption: "Pure Gold 🙌", x: 5, y: 34, rot: -4, img: PHOTO_GALLERY[12] },
+      { caption: "Legend 🔥", x: 53, y: 35, rot: 6, img: PHOTO_GALLERY[13] },
+      { caption: "Iconic 🥳", x: 6, y: 50, rot: 5, img: PHOTO_GALLERY[14] },
+      { caption: "Bestie Forever 💫", x: 52, y: 51, rot: -4, img: PHOTO_GALLERY[15] },
+      { caption: "Core Memory ⚡", x: 5, y: 66, rot: -5, img: PHOTO_GALLERY[16] },
+      { caption: "Ride or Die 🚀", x: 53, y: 67, rot: 4, img: PHOTO_GALLERY[17] },
+      { caption: "Unstoppable 💥", x: 6, y: 81, rot: 5, img: PHOTO_GALLERY[18] },
+      { caption: "Main Character 👑", x: 52, y: 82, rot: -6, img: PHOTO_GALLERY[19] }
+    ]
     : [
-        { caption: "Partner in Crime 🤜🤛", x: 4, y: 4, rot: -7, img: PHOTO_GALLERY[8] },
-        { caption: "Day One 🌟", x: 28, y: 3, rot: 4, img: PHOTO_GALLERY[9] },
-        { caption: "Chaos Buddy 🎉", x: 54, y: 5, rot: -5, img: PHOTO_GALLERY[10] },
-        { caption: "Vibe Check ✨", x: 78, y: 4, rot: 6, img: PHOTO_GALLERY[11] },
-        { caption: "Pure Gold 🙌", x: 6, y: 35, rot: 5, img: PHOTO_GALLERY[12] },
-        { caption: "Legend 🔥", x: 29, y: 37, rot: -6, img: PHOTO_GALLERY[13] },
-        { caption: "Iconic 🥳", x: 53, y: 35, rot: 4, img: PHOTO_GALLERY[14] },
-        { caption: "Bestie Forever 💫", x: 77, y: 36, rot: -5, img: PHOTO_GALLERY[15] },
-        { caption: "Core Memory ⚡", x: 5, y: 66, rot: -4, img: PHOTO_GALLERY[16] },
-        { caption: "Ride or Die 🚀", x: 28, y: 67, rot: 5, img: PHOTO_GALLERY[17] },
-        { caption: "Unstoppable 💥", x: 54, y: 65, rot: -6, img: PHOTO_GALLERY[18] },
-        { caption: "Main Character 👑", x: 78, y: 66, rot: 4, img: PHOTO_GALLERY[19] }
-      ];
+      { caption: "Partner in Crime 🤜🤛", x: 4, y: 4, rot: -7, img: PHOTO_GALLERY[8] },
+      { caption: "Day One 🌟", x: 28, y: 3, rot: 4, img: PHOTO_GALLERY[9] },
+      { caption: "Chaos Buddy 🎉", x: 54, y: 5, rot: -5, img: PHOTO_GALLERY[10] },
+      { caption: "Vibe Check ✨", x: 78, y: 4, rot: 6, img: PHOTO_GALLERY[11] },
+      { caption: "Pure Gold 🙌", x: 6, y: 35, rot: 5, img: PHOTO_GALLERY[12] },
+      { caption: "Legend 🔥", x: 29, y: 37, rot: -6, img: PHOTO_GALLERY[13] },
+      { caption: "Iconic 🥳", x: 53, y: 35, rot: 4, img: PHOTO_GALLERY[14] },
+      { caption: "Bestie Forever 💫", x: 77, y: 36, rot: -5, img: PHOTO_GALLERY[15] },
+      { caption: "Core Memory ⚡", x: 5, y: 66, rot: -4, img: PHOTO_GALLERY[16] },
+      { caption: "Ride or Die 🚀", x: 28, y: 67, rot: 5, img: PHOTO_GALLERY[17] },
+      { caption: "Unstoppable 💥", x: 54, y: 65, rot: -6, img: PHOTO_GALLERY[18] },
+      { caption: "Main Character 👑", x: 78, y: 66, rot: 4, img: PHOTO_GALLERY[19] }
+    ];
 }
 
 function renderWishWallLightboxSlide() {
@@ -181,11 +181,11 @@ function createButterflyNode(b) {
       </svg>
     </button>
     <div class="butterfly-tooltip ${verticalPos} ${horizontalPos}" role="tooltip">
-      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#e3af35] mb-1">
+      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#633347] mb-1">
         <span>🦋</span>
         <span class="truncate">${senderLabel}</span>
       </div>
-      <p class="text-xs leading-relaxed text-[#fafafa]">${escapeHtml(b.message)}</p>
+      <p class="text-xs leading-relaxed text-[#251D2B]">${escapeHtml(b.message)}</p>
     </div>
   `;
 
@@ -239,10 +239,10 @@ export function buildPolaroidBoard() {
     card.style.zIndex = 10 + index;
 
     card.innerHTML = `
-      <div class="relative w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-[#17171b] pointer-events-none">
-        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/17171b/e3af35?text=Bestie+Memory'" />
+      <div class="relative w-full aspect-[4/4.1] overflow-hidden rounded-[3px] bg-[#EFD9DC] pointer-events-none">
+        <img src="${item.img}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x320/EFD9DC/633347?text=Bestie+Memory'" />
       </div>
-      <p class="font-handwriting text-center text-base sm:text-xl text-[#fafafa] mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
+      <p class="font-handwriting text-center text-base sm:text-xl text-[#251D2B] mt-1 leading-none pointer-events-none">${escapeHtml(item.caption)}</p>
     `;
 
     let isPointerDown = false;

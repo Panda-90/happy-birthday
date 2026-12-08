@@ -105,8 +105,8 @@ function buildSpreads() {
   return [
     {
       label: "Day One Energy",
-      image: g(0),
-      prints: [{ src: g(1), x: 5, y: 9, w: 21, rotate: -7, caption: "day one :)", galleryIdx: 1 }],
+      image: g(9),
+      prints: [{ src: g(10), x: 5, y: 9, w: 21, rotate: -7, caption: "day one :)", galleryIdx: 10 }],
       notes: [
         {
           x: 28,
@@ -120,10 +120,10 @@ function buildSpreads() {
     },
     {
       label: "Golden Hour Chaos",
-      image: g(2),
+      image: g(11),
       prints: [
-        { src: g(3), x: 72, y: 50, w: 21, rotate: 6, caption: "golden hour", galleryIdx: 3 },
-        { src: g(4), x: 6, y: 56, w: 21, rotate: -4, tape: true, caption: "no filter", galleryIdx: 4 },
+        { src: g(12), x: 72, y: 50, w: 21, rotate: 6, caption: "golden hour", galleryIdx: 12 },
+        { src: g(13), x: 6, y: 56, w: 21, rotate: -4, tape: true, caption: "no filter", galleryIdx: 13 },
       ],
       notes: [
         {
@@ -138,8 +138,8 @@ function buildSpreads() {
     },
     {
       label: "Partner in Crime",
-      image: g(5),
-      prints: [{ src: g(6), x: 70, y: 8, w: 21, rotate: 5, caption: "bestie era", galleryIdx: 6 }],
+      image: g(14),
+      prints: [{ src: g(15), x: 70, y: 8, w: 21, rotate: 5, caption: "bestie era", galleryIdx: 15 }],
       notes: [
         {
           x: 6,
@@ -153,10 +153,10 @@ function buildSpreads() {
     },
     {
       label: "Core Memories",
-      image: g(7),
+      image: g(16),
       prints: [
-        { src: g(8), x: 6, y: 48, w: 21, rotate: -5, caption: "pure joy", galleryIdx: 8 },
-        { src: g(9), x: 74, y: 52, w: 19, rotate: 7, tape: true, caption: "vibes ✨", galleryIdx: 9 },
+        { src: g(17), x: 6, y: 48, w: 21, rotate: -5, caption: "pure joy", galleryIdx: 17 },
+        { src: g(18), x: 74, y: 52, w: 19, rotate: 7, tape: true, caption: "vibes ✨", galleryIdx: 18 },
       ],
       notes: [
         {
@@ -171,10 +171,10 @@ function buildSpreads() {
     },
     {
       label: "Late Night Drives",
-      image: g(10),
+      image: g(19),
       prints: [
-        { src: g(11), x: 72, y: 7, w: 21, rotate: 6, caption: "late night", galleryIdx: 11 },
-        { src: g(12), x: 74, y: 54, w: 19, rotate: -5, tape: true, galleryIdx: 12 },
+        { src: g(20), x: 72, y: 7, w: 21, rotate: 6, caption: "late night", galleryIdx: 20 },
+        { src: g(21), x: 74, y: 54, w: 19, rotate: -5, tape: true, galleryIdx: 21 },
       ],
       notes: [
         {
@@ -189,10 +189,10 @@ function buildSpreads() {
     },
     {
       label: "Main Character",
-      image: g(13),
+      image: g(22),
       prints: [
-        { src: g(14), x: 5, y: 52, w: 21, rotate: -6, caption: "iconic", galleryIdx: 14 },
-        { src: g(15), x: 75, y: 50, w: 19, rotate: 5, tape: true, galleryIdx: 15 },
+        { src: g(23), x: 5, y: 52, w: 21, rotate: -6, caption: "iconic", galleryIdx: 23 },
+        { src: g(24), x: 75, y: 50, w: 19, rotate: 5, tape: true, galleryIdx: 24 },
       ],
       notes: [
         {
@@ -207,8 +207,8 @@ function buildSpreads() {
     },
     {
       label: "Sunsets & Secrets",
-      image: g(16),
-      prints: [{ src: g(17), x: 7, y: 10, w: 22, rotate: -5, caption: "always us", galleryIdx: 17 }],
+      image: g(25),
+      prints: [{ src: g(26), x: 7, y: 10, w: 22, rotate: -5, caption: "always us", galleryIdx: 26 }],
       notes: [
         {
           x: 64,
@@ -222,10 +222,10 @@ function buildSpreads() {
     },
     {
       label: "Forever Grateful",
-      image: g(18),
+      image: g(27),
       prints: [
-        { src: g(19), x: 73, y: 7, w: 20, rotate: 5, caption: "forever", galleryIdx: 19 },
-        { src: g(0), x: 74, y: 52, w: 19, rotate: -4, tape: true, galleryIdx: 0 },
+        { src: g(28), x: 73, y: 7, w: 20, rotate: 5, caption: "forever", galleryIdx: 28 },
+        { src: g(29), x: 74, y: 52, w: 19, rotate: -4, tape: true, galleryIdx: 29 },
       ],
       notes: [
         {
@@ -242,9 +242,9 @@ function buildSpreads() {
       label: "Happy Birthday",
       paper: "#efe8da",
       prints: [
-        { src: g(2), x: 7, y: 9, w: 23, rotate: -4, caption: "cheers!", galleryIdx: 2 },
-        { src: g(5), x: 31, y: 44, w: 21, rotate: 5, caption: "birthday glow", galleryIdx: 5 },
-        { src: g(11), x: 58, y: 8, w: 20, rotate: 3, tape: true, galleryIdx: 11 },
+        { src: g(30), x: 7, y: 9, w: 23, rotate: -4, caption: "cheers!", galleryIdx: 30 },
+        { src: g(31), x: 31, y: 44, w: 21, rotate: 5, caption: "birthday glow", galleryIdx: 31 },
+        { src: g(32), x: 58, y: 8, w: 20, rotate: 3, tape: true, galleryIdx: 32 },
       ],
       notes: [
         {
