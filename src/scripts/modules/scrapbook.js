@@ -1,5 +1,6 @@
-import { APP_STATE, PHOTO_GALLERY } from "../config/state.js";
-import { escapeHtml } from "../utils/helpers.js";
+import { ALLOW_CAPTION_EDIT, APP_STATE, PHOTO_GALLERY } from "../config/state.js";
+import { closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
+import { getCaptionFor, saveSectionCaption, subscribeSectionCaptions } from "../utils/captionSync.js";
 
 const OPEN = 5;
 const SIDE = 80;
@@ -78,6 +79,17 @@ let journalGridOverlay;
 let journalGridList;
 let closeJournalGridBtn;
 let scrapbookPhotoUploader;
+let journalActionEdit;
+let journalEditModal;
+let journalEditForm;
+let journalEditModalHeading;
+let journalEditLabelInput;
+let journalEditNotesFields;
+let journalEditPrintsFields;
+let closeJournalEditBtn;
+let cancelJournalEditBtn;
+
+let editingSpreadIdx = 0;
 
 let onPhotoSwapCallback = null;
 let activeSwapGalleryIdx = null;
@@ -260,6 +272,91 @@ function buildSpreads() {
   ];
 }
 
+function applyJournalEdits(spreadIdx, baseSpread) {
+  const raw = getCaptionFor("journal_caption", spreadIdx, "");
+  if (!raw) return baseSpread;
+  try {
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") return baseSpread;
+    return {
+      ...baseSpread,
+      label: typeof saved.label === "string" && saved.label.trim() ? saved.label : baseSpread.label,
+      notes: (baseSpread.notes || []).map((note, ni) => {
+        const sn = Array.isArray(saved.notes) ? saved.notes[ni] : null;
+        if (!sn || typeof sn !== "object") return note;
+        return {
+          ...note,
+          title: typeof sn.title === "string" ? sn.title : note.title,
+          body: typeof sn.body === "string" ? sn.body : note.body,
+        };
+      }),
+      prints: (baseSpread.prints || []).map((print, pi) => {
+        const sp = Array.isArray(saved.prints) ? saved.prints[pi] : null;
+        if (typeof sp !== "string") return print;
+        return { ...print, caption: sp };
+      }),
+    };
+  } catch {
+    return baseSpread;
+  }
+}
+
+function openJournalEditor(spreadIdx) {
+  if (!ALLOW_CAPTION_EDIT || !journalEditModal || !spreads[spreadIdx]) return;
+  editingSpreadIdx = spreadIdx;
+  touched = true;
+  const s = spreads[spreadIdx];
+
+  if (journalEditModalHeading) {
+    journalEditModalHeading.textContent = `Edit Page ${spreadIdx + 1} of ${spreads.length}`;
+  }
+  if (journalEditLabelInput) {
+    journalEditLabelInput.value = s.label || "";
+  }
+
+  if (journalEditNotesFields) {
+    journalEditNotesFields.innerHTML = (s.notes || [])
+      .map(
+        (n, ni) => `
+        <div class="rounded-xl bg-[#F7F0E5] border border-[rgba(37,29,43,0.12)] p-3 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#633347]">Journal Note ${s.notes.length > 1 ? ni + 1 : ""}</p>
+          <div>
+            <label class="block text-xs font-semibold text-[#5C4B5E] mb-1">Note Heading</label>
+            <input type="text" data-note-title="${ni}" maxlength="48" value="${escapeHtml(n.title || "")}"
+              class="w-full min-h-[38px] rounded-lg bg-white border border-[rgba(37,29,43,0.16)] px-3 py-1.5 text-sm text-[#251D2B] focus:outline-none focus:border-[#633347]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#5C4B5E] mb-1">Note Message</label>
+            <textarea rows="2" data-note-body="${ni}" maxlength="160"
+              class="w-full rounded-lg bg-white border border-[rgba(37,29,43,0.16)] px-3 py-1.5 text-sm text-[#251D2B] focus:outline-none focus:border-[#633347] resize-none">${escapeHtml(n.body || "")}</textarea>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  if (journalEditPrintsFields) {
+    journalEditPrintsFields.innerHTML = (s.prints || [])
+      .map(
+        (p, pi) => `
+        <div>
+          <label class="block text-xs font-bold text-[#5C4B5E] mb-1">Photo ${pi + 1} Caption</label>
+          <input type="text" data-print-caption="${pi}" maxlength="36" value="${escapeHtml(p.caption || "")}"
+            placeholder="Write a short photo caption..."
+            class="w-full min-h-[38px] rounded-xl bg-white border border-[rgba(37,29,43,0.18)] px-3 py-1.5 text-sm text-[#251D2B] focus:outline-none focus:border-[#633347]" />
+        </div>`
+      )
+      .join("");
+  }
+
+  openFlexModal(journalEditModal);
+  setTimeout(() => journalEditLabelInput?.focus(), 40);
+}
+
+function closeJournalEditor() {
+  closeFlexModal(journalEditModal);
+}
+
 function renderSheetHtml(spread) {
   const bgStyle = spread.paper ? `background:${spread.paper};` : "";
   const bgImg = spread.image
@@ -285,9 +382,11 @@ function renderSheetHtml(spread) {
       const style = t.style ?? "card";
       const titleHtml = t.title ? `<b>${escapeHtml(t.title)}</b>` : "";
       const bodyHtml = t.body ? `<span>${escapeHtml(t.body)}</span>` : "";
+      const editTitle = ALLOW_CAPTION_EDIT ? ' title="Tap to edit page text"' : "";
+      const editCursor = ALLOW_CAPTION_EDIT ? "cursor:pointer;" : "";
       return `
-        <div class="jsc-note" data-style="${style}"
-          style="left:${t.x}%;top:${t.y}%;width:${t.w}%;transform:rotate(${t.rotate ?? 0}deg);">
+        <div class="jsc-note" data-style="${style}"${editTitle}
+          style="left:${t.x}%;top:${t.y}%;width:${t.w}%;transform:rotate(${t.rotate ?? 0}deg);${editCursor}">
           ${titleHtml}${bodyHtml}
         </div>`;
     })
@@ -412,7 +511,7 @@ function closeGrid() {
 
 export function renderScrapbookSpread() {
   if (!journalScene) return;
-  spreads = buildSpreads();
+  spreads = buildSpreads().map((s, idx) => applyJournalEdits(idx, s));
   const safeName = escapeHtml(APP_STATE.recipientName || "Bestie");
   if (journalTitle) journalTitle.textContent = `${safeName}'s Journal`;
 
@@ -450,6 +549,18 @@ export function renderScrapbookSpread() {
     });
   });
 
+  if (ALLOW_CAPTION_EDIT) {
+    journalScene.querySelectorAll(".jsc-note").forEach((noteEl) => {
+      noteEl.addEventListener("click", (e) => {
+        if (dragState?.moved) return;
+        e.stopPropagation();
+        const itemEl = noteEl.closest(".jsc-item");
+        const idx = Number(itemEl?.getAttribute("data-i") ?? currentIndex);
+        openJournalEditor(idx);
+      });
+    });
+  }
+
   currentIndex = clamp(currentIndex, 0, Math.max(0, spreads.length - 1));
   pos = currentIndex;
   target = currentIndex;
@@ -474,6 +585,15 @@ export function initScrapbook({ onPhotoSwap } = {}) {
   journalGridList = document.getElementById("journalGridList");
   closeJournalGridBtn = document.getElementById("closeJournalGridBtn");
   scrapbookPhotoUploader = document.getElementById("scrapbookPhotoUploader");
+  journalActionEdit = document.getElementById("journalActionEdit");
+  journalEditModal = document.getElementById("journalEditModal");
+  journalEditForm = document.getElementById("journalEditForm");
+  journalEditModalHeading = document.getElementById("journalEditModalHeading");
+  journalEditLabelInput = document.getElementById("journalEditLabelInput");
+  journalEditNotesFields = document.getElementById("journalEditNotesFields");
+  journalEditPrintsFields = document.getElementById("journalEditPrintsFields");
+  closeJournalEditBtn = document.getElementById("closeJournalEditBtn");
+  cancelJournalEditBtn = document.getElementById("cancelJournalEditBtn");
 
   if (!journalRoot || !journalStage || !journalScene) return;
 
@@ -625,6 +745,60 @@ export function initScrapbook({ onPhotoSwap } = {}) {
     const firstPrint = spreads[currentIndex]?.prints?.[0];
     activeSwapGalleryIdx = firstPrint?.galleryIdx ?? currentIndex;
     scrapbookPhotoUploader?.click();
+  });
+
+  if (journalActionEdit) {
+    journalActionEdit.classList.toggle("hidden", !ALLOW_CAPTION_EDIT);
+    if (ALLOW_CAPTION_EDIT) {
+      journalActionEdit.addEventListener("click", () => {
+        openJournalEditor(currentIndex);
+      });
+    }
+  }
+
+  closeJournalEditBtn?.addEventListener("click", closeJournalEditor);
+  cancelJournalEditBtn?.addEventListener("click", closeJournalEditor);
+  journalEditModal?.addEventListener("click", (e) => {
+    if (e.target === journalEditModal) closeJournalEditor();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && journalEditModal && !journalEditModal.classList.contains("hidden")) {
+      closeJournalEditor();
+    }
+  });
+
+  journalEditForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!ALLOW_CAPTION_EDIT) return;
+    const label = journalEditLabelInput?.value.trim() || spreads[editingSpreadIdx]?.label || "";
+    const notes = [];
+    journalEditNotesFields?.querySelectorAll("[data-note-title]").forEach((titleInput) => {
+      const ni = Number(titleInput.getAttribute("data-note-title"));
+      const bodyInput = journalEditNotesFields.querySelector(`[data-note-body="${ni}"]`);
+      notes[ni] = {
+        title: titleInput.value.trim(),
+        body: bodyInput?.value.trim() || "",
+      };
+    });
+    const prints = [];
+    journalEditPrintsFields?.querySelectorAll("[data-print-caption]").forEach((capInput) => {
+      const pi = Number(capInput.getAttribute("data-print-caption"));
+      prints[pi] = capInput.value.trim();
+    });
+
+    closeJournalEditor();
+    await saveSectionCaption("journal_caption", editingSpreadIdx, JSON.stringify({ label, notes, prints }));
+    renderScrapbookSpread();
+    if (journalGridOverlay && !journalGridOverlay.classList.contains("hidden")) {
+      renderGridOverlay();
+    }
+  });
+
+  subscribeSectionCaptions("journal_caption", () => {
+    renderScrapbookSpread();
+    if (journalGridOverlay && !journalGridOverlay.classList.contains("hidden")) {
+      renderGridOverlay();
+    }
   });
 
   scrapbookPhotoUploader?.addEventListener("change", (e) => {

@@ -2,17 +2,19 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-import { PHOTO_GALLERY } from "../config/state.js";
+import { ALLOW_CAPTION_EDIT, PHOTO_GALLERY } from "../config/state.js";
 import { bindModalBackdropClose, closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
 import { destroyWishShader, mountWishShader } from "./atcShaderSection.js";
 
 const WISH_STORAGE_KEY = "bestie_wish_wall_butterflies_v1";
+const CAPTION_STORAGE_KEY = "bestie_wish_wall_captions_v1";
 const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-bestie-guestbook";
 
 let wishDb = null;
 let wishAuth = null;
 let wishUser = null;
 let cloudButterflies = [];
+let cloudCaptions = {};
 let hasCloudSnapshot = false;
 let jsonBinPoller = 0;
 let pinnedButterflyId = null;
@@ -51,9 +53,33 @@ function saveCustomWishes(wishes) {
   }
 }
 
+function loadCustomCaptions() {
+  try {
+    const raw = window.localStorage.getItem(CAPTION_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCustomCaptions(captions) {
+  try {
+    window.localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(captions));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function getEffectiveCaption(idx, defaultCaption) {
+  const local = loadCustomCaptions();
+  return cloudCaptions[idx] || local[idx] || defaultCaption;
+}
+
 function getPolaroidLayout() {
   const isMobile = window.innerWidth < 640;
-  return isMobile
+  const base = isMobile
     ? [
       { caption: "Partner in Crime 🤜🤛", x: 10, y: 2, rot: -6, img: PHOTO_GALLERY[20] },
       { caption: "Day One 🌟", x: 57, y: 3, rot: 5, img: PHOTO_GALLERY[21] },
@@ -74,6 +100,11 @@ function getPolaroidLayout() {
       { caption: "Iconic 🥳", x: 54, y: 48, rot: 4, img: PHOTO_GALLERY[26] },
       { caption: "Bestie Forever 💫", x: 76, y: 49, rot: -5, img: PHOTO_GALLERY[27] }
     ];
+
+  return base.map((item, idx) => ({
+    ...item,
+    caption: getEffectiveCaption(idx, item.caption)
+  }));
 }
 
 function renderWishWallLightboxSlide() {
@@ -369,16 +400,35 @@ async function initWishWallCloudSync() {
         col,
         (snapshot) => {
           const list = [];
+          const latestCaptions = {};
+          const latestTimestamps = {};
+
           snapshot.forEach((docSnap) => {
             const d = docSnap.data();
             if (d && d.type === "butterfly" && d.message) {
               list.push({ ...d, id: docSnap.id });
+            } else if (
+              d &&
+              d.type === "polaroid_caption" &&
+              typeof d.cardIndex === "number" &&
+              typeof d.caption === "string"
+            ) {
+              const ts = d.timestamp || 0;
+              if (ts >= (latestTimestamps[d.cardIndex] || 0)) {
+                latestTimestamps[d.cardIndex] = ts;
+                latestCaptions[d.cardIndex] = d.caption;
+              }
             }
           });
           hasCloudSnapshot = true;
           cloudButterflies = list;
+          cloudCaptions = latestCaptions;
           saveCustomWishes(list);
-          renderCustomButterfliesOnly();
+          saveCustomCaptions(latestCaptions);
+          buildPolaroidBoard();
+          if (isWishLightboxOpen) {
+            renderWishWallLightboxSlide();
+          }
         },
         (err) => {
           console.error("Wish Wall Firestore snapshot error:", err);
@@ -421,6 +471,35 @@ async function initWishWallCloudSync() {
     await fetchJsonBin();
     window.clearInterval(jsonBinPoller);
     jsonBinPoller = window.setInterval(fetchJsonBin, 8000);
+  }
+}
+
+async function saveCaptionToCloud(cardIndex, caption) {
+  const updated = { ...loadCustomCaptions(), ...cloudCaptions, [cardIndex]: caption };
+  cloudCaptions = updated;
+  saveCustomCaptions(updated);
+  buildPolaroidBoard();
+  if (isWishLightboxOpen) {
+    renderWishWallLightboxSlide();
+  }
+
+  if (wishDb) {
+    try {
+      if (!wishUser && wishAuth) {
+        wishUser = wishAuth.currentUser || (await signInAnonymously(wishAuth)).user;
+      }
+      const col = collection(wishDb, "wishes");
+      await addDoc(col, {
+        type: "polaroid_caption",
+        cardIndex,
+        caption,
+        timestamp: Date.now()
+      });
+      showWishSyncToast("Caption updated for all devices ✨");
+    } catch (err) {
+      console.error("Could not sync caption to Firestore:", err);
+      showWishSyncToast(`Caption save failed: ${err?.code || err?.message || "check Firestore rules"}`, true);
+    }
   }
 }
 
@@ -490,6 +569,44 @@ export function initPolaroidBoard() {
   document.getElementById("nextWishWallLightbox")?.addEventListener("click", (e) => {
     e.stopPropagation();
     stepWishWallLightbox(1);
+  });
+
+  // Editable Polaroid Captions (controlled by ALLOW_CAPTION_EDIT in state.js)
+  const captionEditWrap = document.getElementById("wishWallCaptionEditWrap");
+  const openCaptionEditBtn = document.getElementById("openCaptionEditBtn");
+  const captionForm = document.getElementById("wishWallCaptionForm");
+  const captionInput = document.getElementById("wishWallCaptionInput");
+  const cancelCaptionBtn = document.getElementById("cancelWishWallCaptionBtn");
+
+  if (captionEditWrap) {
+    captionEditWrap.classList.toggle("hidden", !ALLOW_CAPTION_EDIT);
+  }
+
+  openCaptionEditBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const items = getPolaroidLayout();
+    const safeIdx = ((currentLightboxIndex % items.length) + items.length) % items.length;
+    if (captionInput) captionInput.value = items[safeIdx]?.caption || "";
+    openCaptionEditBtn.classList.add("hidden");
+    captionForm?.classList.remove("hidden");
+    setTimeout(() => captionInput?.focus(), 40);
+  });
+
+  cancelCaptionBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    captionForm?.classList.add("hidden");
+    openCaptionEditBtn?.classList.remove("hidden");
+  });
+
+  captionForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nextCaption = captionInput?.value.trim();
+    if (!nextCaption) return;
+    const items = getPolaroidLayout();
+    const safeIdx = ((currentLightboxIndex % items.length) + items.length) % items.length;
+    captionForm.classList.add("hidden");
+    openCaptionEditBtn?.classList.remove("hidden");
+    await saveCaptionToCloud(safeIdx, nextCaption);
   });
 
   wishWallLightbox?.addEventListener("click", (e) => {

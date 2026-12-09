@@ -687,3 +687,113 @@
     transform: scale(1.12);
   }
 }
+
+/* ================= SECTION 1: 3D BIRTHDAY CAKE ================= */
+.cake-stage-3d {
+  perspective: 1100px;
+}
+
+.cake-tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cakeFloat3d 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cake-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cakeFlameReal 1.15s ease-in-out infinite;
+  transition: transform 0.12s ease-out, opacity 0.28s ease;
+}
+
+.cake-flame:nth-of-type(2) {
+  animation-delay: -0.35s;
+}
+
+.cake-flame:nth-of-type(3) {
+  animation-delay: -0.7s;
+}
+
+.cake-flame-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cakeGlowPulse 1.4s ease-in-out infinite alternate;
+  transition: opacity 0.35s ease;
+}
+
+.cake-smoke {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+}
+
+.cake-smoke.is-smoking {
+  animation: cakeSmokeDrift 2.6s ease-out forwards;
+}
+
+@keyframes cakeFloat3d {
+  0%,
+  100% {
+    transform: rotateX(4deg) rotateY(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-3deg) rotateY(4deg) translateY(-8px);
+  }
+}
+
+@keyframes cakeFlameReal {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) skewX(-2deg);
+  }
+  25% {
+    transform: scaleX(0.94) scaleY(1.09) skewX(3deg);
+  }
+  55% {
+    transform: scaleX(1.04) scaleY(0.95) skewX(-4deg);
+  }
+  80% {
+    transform: scaleX(0.96) scaleY(1.06) skewX(2deg);
+  }
+}
+
+@keyframes cakeGlowPulse {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0.78;
+  }
+}
+
+@keyframes cakeSmokeDrift {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 44;
+    transform: translateY(4px) scaleX(0.9);
+  }
+  18% {
+    opacity: 0.65;
+  }
+  65% {
+    opacity: 0.4;
+    stroke-dashoffset: 0;
+    transform: translateY(-10px) scaleX(1.12);
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -18;
+    transform: translateY(-20px) scaleX(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake-tilt-3d,
+  .cake-flame,
+  .cake-flame-glow,
+  .cake-smoke.is-smoking {
+    animation: none;
+  }
+}

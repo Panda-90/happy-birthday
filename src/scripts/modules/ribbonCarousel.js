@@ -1,4 +1,5 @@
 import { PHOTO_GALLERY } from "../config/state.js";
+import { bindCaptionEditor, getCaptionFor, subscribeSectionCaptions } from "../utils/captionSync.js";
 import { closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
 
 const CYLINDER_CAPTIONS = [
@@ -68,7 +69,7 @@ let lastOpenedAt = 0;
 function getCylinderItems() {
   return Array.from({ length: 8 }, (_, idx) => ({
     img: PHOTO_GALLERY[idx % PHOTO_GALLERY.length],
-    caption: CYLINDER_CAPTIONS[idx]
+    caption: getCaptionFor("cylinder_caption", idx, CYLINDER_CAPTIONS[idx])
   }));
 }
 
@@ -358,4 +359,24 @@ export function initRibbonCarousel() {
     },
     { passive: true }
   );
+
+  subscribeSectionCaptions("cylinder_caption", () => {
+    buildRibbonCarousel();
+    if (isLightboxOpen) renderLightboxSlide();
+  });
+
+  bindCaptionEditor({
+    type: "cylinder_caption",
+    wrapId: "cylinderCaptionEditWrap",
+    openBtnId: "openCylinderCaptionEditBtn",
+    formId: "cylinderCaptionForm",
+    inputId: "cylinderCaptionInput",
+    cancelBtnId: "cancelCylinderCaptionBtn",
+    getIndex: () => currentLightboxIdx,
+    getCurrentCaption: () => getCylinderItems()[currentLightboxIdx]?.caption || "",
+    onAfterSave: () => {
+      buildRibbonCarousel();
+      if (isLightboxOpen) renderLightboxSlide();
+    }
+  });
 }

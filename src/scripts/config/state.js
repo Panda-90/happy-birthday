@@ -35,6 +35,9 @@ export const PHOTO_GALLERY = [
   "./assets/images/WhatsApp%20Image%202026-12-08%20at%206.46.29%20PM.jpeg"
 ];
 
+// Set to false after you finish editing Polaroid captions to lock them for visitors
+export const ALLOW_CAPTION_EDIT = true;
+
 export const APP_STATE = {
   recipientName: "Bestie",
   targetAge: 23,

@@ -1,4 +1,5 @@
 import { initAudioPlayer } from "./modules/audioPlayer.js";
+import { initBirthdayCake } from "./modules/birthdayCake.js";
 import { initCustomizeDrawer, renderCustomizePhotoStrip } from "./modules/customizeDrawer.js";
 import { initGuestbook } from "./modules/guestbook.js";
 import { initIphoneSurprise } from "./modules/iphoneSurprise.js";
@@ -7,11 +8,10 @@ import { buildRibbonCarousel, initRibbonCarousel } from "./modules/ribbonCarouse
 import { initScrapbook } from "./modules/scrapbook.js";
 import { buildSpaceUniverse, initSpaceUniverse, initStarfield } from "./modules/spaceUniverse.js";
 import { buildStellarGallery, initStellarGallery, initStellarStarfield } from "./modules/stellarGallery.js";
-import { initTheaterCountdown, startTheaterIntro } from "./modules/theaterCountdown.js";
 
 function bootstrap() {
   initAudioPlayer();
-  initTheaterCountdown();
+  initBirthdayCake();
   initRibbonCarousel();
   initPolaroidBoard();
   initStellarGallery();
@@ -41,8 +41,6 @@ function bootstrap() {
       buildSpaceUniverse();
     }, 220);
   });
-
-  startTheaterIntro();
 }
 
 if (document.readyState === "loading") {

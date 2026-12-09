@@ -1,5 +1,6 @@
 import { PHOTO_GALLERY } from "../config/state.js";
 import { closeFlexModal, escapeHtml, openFlexModal } from "../utils/helpers.js";
+import { bindCaptionEditor, getCaptionFor, subscribeSectionCaptions } from "../utils/captionSync.js";
 
 const STELLAR_TITLES = [
   "Partner in Crime 🤜🤛",
@@ -115,7 +116,7 @@ function openStellarModal(idx) {
   const photos = getStellarPhotos();
   activeCardIdx = idx;
   const src = photos[idx % photos.length];
-  const title = STELLAR_TITLES[idx % STELLAR_TITLES.length];
+  const title = getCaptionFor("stellar_caption", idx, STELLAR_TITLES[idx % STELLAR_TITLES.length]);
 
   if (stellarModalImg) {
     stellarModalImg.src = src;
@@ -178,7 +179,7 @@ export function buildStellarGallery() {
     const pz = Math.sin(theta) * radiusAtY * layerRadius;
     const ry = (Math.atan2(px, pz) * 180) / Math.PI;
 
-    const title = STELLAR_TITLES[i % STELLAR_TITLES.length];
+    const title = getCaptionFor("stellar_caption", i, STELLAR_TITLES[i % STELLAR_TITLES.length]);
     const card = document.createElement("div");
     card.className =
       "stellar-card w-24 sm:w-32 rounded-xl overflow-hidden bg-[#FFFAF1] border border-[rgba(37,29,43,0.14)] p-1.5 sm:p-2 shadow-[0_10px_24px_rgba(37,29,43,0.14)] select-none";
@@ -312,5 +313,38 @@ export function initStellarGallery() {
   stellarTiltCard?.addEventListener("mouseleave", () => {
     stellarTiltCard.style.transition = "transform 0.5s ease-out";
     stellarTiltCard.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+  });
+
+  subscribeSectionCaptions("stellar_caption", () => {
+    buildStellarGallery();
+    if (isModalOpen && stellarModalTitle) {
+      stellarModalTitle.textContent = getCaptionFor(
+        "stellar_caption",
+        activeCardIdx,
+        STELLAR_TITLES[activeCardIdx % STELLAR_TITLES.length]
+      );
+    }
+  });
+
+  bindCaptionEditor({
+    type: "stellar_caption",
+    wrapId: "stellarCaptionEditWrap",
+    openBtnId: "openStellarCaptionEditBtn",
+    formId: "stellarCaptionForm",
+    inputId: "stellarCaptionInput",
+    cancelBtnId: "cancelStellarCaptionBtn",
+    getIndex: () => activeCardIdx,
+    getCurrentCaption: () =>
+      getCaptionFor("stellar_caption", activeCardIdx, STELLAR_TITLES[activeCardIdx % STELLAR_TITLES.length]),
+    onAfterSave: () => {
+      buildStellarGallery();
+      if (isModalOpen && stellarModalTitle) {
+        stellarModalTitle.textContent = getCaptionFor(
+          "stellar_caption",
+          activeCardIdx,
+          STELLAR_TITLES[activeCardIdx % STELLAR_TITLES.length]
+        );
+      }
+    }
   });
 }
