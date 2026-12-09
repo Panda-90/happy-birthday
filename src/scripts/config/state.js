@@ -48,20 +48,7 @@ export const APP_STATE = {
   ]
 };
 
-export const DEFAULT_SEED_WISHES = [
-  {
-    id: "seed-aayush",
-    sender: "Aayush",
-    text: "Happy Birthday legend!! Wishing you non-stop laughs, zero stress, and an epic year ahead 🎂🔥",
-    createdAt: Date.now() - 3600000
-  },
-  {
-    id: "seed-rishi",
-    sender: "Rishi",
-    text: "Many happy returns of the day! Keep bringing the best energy everywhere you go 🎉🙌",
-    createdAt: Date.now() - 1800000
-  }
-];
+export const DEFAULT_SEED_WISHES = [];
 
 let visitorWishes = [...DEFAULT_SEED_WISHES];
 

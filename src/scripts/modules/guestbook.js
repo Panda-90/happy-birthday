@@ -14,6 +14,7 @@ import { spawnEmbers } from "./theaterCountdown.js";
 const LOCAL_STORAGE_KEY = "bestie_birthday_guestbook_wishes_v1";
 
 let db = null;
+let authInstance = null;
 let currentUser = null;
 const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "birthday-bestie-guestbook";
 
@@ -27,8 +28,9 @@ function loadPersistedLocalWishes() {
     const seen = new Set();
     const merged = [];
     [...DEFAULT_SEED_WISHES, ...parsed].forEach((item) => {
-      if (item && item.sender && item.text && !seen.has(item.id)) {
-        seen.add(item.id);
+      const key = item?.clientId || item?.id;
+      if (item && item.sender && item.text && key && !seen.has(key)) {
+        seen.add(key);
         merged.push(item);
       }
     });
@@ -51,13 +53,15 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
   const text = textRaw.trim();
   if (!sender || !text) return;
 
+  const clientId = `local-${Date.now()}`;
   const newWish = {
+    clientId,
     sender,
     text,
     createdAt: Date.now()
   };
 
-  addLocalVisitorWish({ id: `local-${Date.now()}`, ...newWish });
+  addLocalVisitorWish({ id: clientId, ...newWish });
   savePersistedLocalWishes(getVisitorWishes());
   renderLockScreenVisitorPreviews();
   openIphoneChat({ animated: false });
@@ -69,13 +73,16 @@ async function handleNewVisitorWish(senderRaw, textRaw) {
     setTimeout(() => wishSentFeedback.classList.add("hidden"), 4000);
   }
 
-  if (db && currentUser) {
+  if (db) {
     try {
+      if (!currentUser && authInstance) {
+        currentUser = authInstance.currentUser || (await signInAnonymously(authInstance)).user;
+      }
       const wishesCol = collection(db, "wishes");
       await addDoc(wishesCol, {
         ...newWish,
         type: "guestbook",
-        timestamp: newWish.createdAt || Date.now()
+        timestamp: newWish.createdAt
       });
     } catch (err) {
       console.error("Could not sync wish to cloud:", err);
@@ -107,29 +114,24 @@ export async function initGuestbook() {
         ? JSON.parse(window.__firebase_config)
         : window.__firebase_config;
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    authInstance = getAuth(app);
     db = getFirestore(app);
-
-    if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
-      const cred = await signInWithCustomToken(auth, window.__initial_auth_token);
-      currentUser = cred.user;
-    } else {
-      const cred = await signInAnonymously(auth);
-      currentUser = cred.user;
-    }
-
-    if (!currentUser) return;
 
     const wishesCol = collection(db, "wishes");
     onSnapshot(
       wishesCol,
       (snapshot) => {
         const cloudWishes = [];
+        const seen = new Set();
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           if (data && data.type === "guestbook" && data.sender && data.text) {
+            const key = data.clientId || docSnap.id;
+            if (seen.has(key)) return;
+            seen.add(key);
             cloudWishes.push({
               id: docSnap.id,
+              clientId: data.clientId || docSnap.id,
               sender: data.sender,
               text: data.text,
               createdAt: data.createdAt || data.timestamp || 0
@@ -150,6 +152,13 @@ export async function initGuestbook() {
         console.error("Guestbook snapshot error:", error);
       }
     );
+
+    if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
+      const cred = await signInWithCustomToken(authInstance, window.__initial_auth_token);
+      currentUser = cred.user;
+    } else {
+      currentUser = authInstance.currentUser || (await signInAnonymously(authInstance)).user;
+    }
   } catch (err) {
     console.error("Firebase initialization skipped:", err);
   }
