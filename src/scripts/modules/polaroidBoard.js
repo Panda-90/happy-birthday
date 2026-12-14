@@ -146,6 +146,38 @@ function stepWishWallLightbox(delta) {
   renderWishWallLightboxSlide();
 }
 
+function clampButterflyTooltip(node) {
+  if (!node || !polaroidBoardArea) return;
+  const tooltip = node.querySelector(".butterfly-tooltip");
+  if (!tooltip) return;
+
+  tooltip.style.translate = "0px 0px";
+  const tipRect = tooltip.getBoundingClientRect();
+  const boardRect = polaroidBoardArea.getBoundingClientRect();
+
+  const minLeft = Math.max(12, boardRect.left + 12);
+  const maxRight = Math.min(window.innerWidth - 12, boardRect.right - 12);
+  const minTop = Math.max(8, boardRect.top + 8);
+  const maxBottom = Math.min(window.innerHeight - 12, boardRect.bottom - 8);
+
+  let dx = 0;
+  let dy = 0;
+
+  if (tipRect.left < minLeft) {
+    dx = minLeft - tipRect.left;
+  } else if (tipRect.right > maxRight) {
+    dx = maxRight - tipRect.right;
+  }
+
+  if (tipRect.top < minTop) {
+    dy = minTop - tipRect.top;
+  } else if (tipRect.bottom > maxBottom) {
+    dy = maxBottom - tipRect.bottom;
+  }
+
+  tooltip.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
+}
+
 function closeAllButterflyTooltips() {
   if (!polaroidBoardArea) return;
   polaroidBoardArea.querySelectorAll(".butterfly-node.is-open").forEach((node) => {
@@ -161,13 +193,13 @@ function createButterflyNode(b) {
   node.style.top = `${b.y}%`;
   node.style.animationDelay = b.delay || "0s";
 
-  const verticalPos = b.y < 28 ? "top-full mt-2" : "bottom-full mb-2";
+  const verticalPos = b.y < 32 ? "top-full mt-2" : "bottom-full mb-2";
   const horizontalPos =
-    b.x < 24
+    b.x < 30
       ? "left-0"
-      : b.x > 68
+      : b.x > 70
         ? "right-0"
-        : "left-1/2 -translate-x-1/2";
+        : "left-[-88px]";
 
   const senderLabel = b.sender?.trim() ? escapeHtml(b.sender.trim()) : "Birthday Wish";
 
@@ -205,6 +237,7 @@ function createButterflyNode(b) {
       pinnedButterflyNode = null;
     }
     node.classList.add("is-open");
+    clampButterflyTooltip(node);
   });
 
   node.addEventListener("pointerleave", (e) => {
@@ -224,6 +257,7 @@ function createButterflyNode(b) {
     }
     closeAllButterflyTooltips();
     node.classList.add("is-open");
+    clampButterflyTooltip(node);
     pinnedButterflyNode = node;
     pinnedButterflyId = node.dataset.wishId || null;
   });
@@ -691,6 +725,7 @@ export function initPolaroidBoard() {
 
     closeAllButterflyTooltips();
     node.classList.add("is-open");
+    clampButterflyTooltip(node);
     pinnedButterflyNode = node;
     pinnedButterflyId = clientId;
 

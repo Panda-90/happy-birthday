@@ -54,8 +54,8 @@
 
     <!-- Soft Scrapbook Background Photo + Warm Ivory Wash -->
     <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-      <img src="./assets/images/hero-cake-bg.jpg" alt=""
-        class="w-full h-full object-cover object-center opacity-50" onerror="this.style.display='none'" />
+      <img src="./assets/images/hero-cake-bg.jpg" alt="" class="w-full h-full object-cover object-center opacity-50"
+        onerror="this.style.display='none'" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#F7F0E5]/75 via-[#F7F0E5]/35 to-[#F7F0E5]/80"></div>
     </div>
 
@@ -67,18 +67,21 @@
       <h1 class="font-editorial text-[clamp(2rem,5.4vw,3.1rem)] font-extrabold tracking-tight mt-1 leading-tight">
         <span class="text-[#633347]">Happy </span>
         <span class="text-[#D946EF]">Birth</span><span class="text-[#F59E0B]">day </span>
-        <span class="bg-gradient-to-r from-[#E11D48] via-[#8B5CF6] to-[#0EA5E9] bg-clip-text text-transparent">Churni</span>
+        <span
+          class="bg-gradient-to-r from-[#E11D48] via-[#8B5CF6] to-[#0EA5E9] bg-clip-text text-transparent">Churni</span>
       </h1>
-      <p id="cakeStatusText" class="text-sm sm:text-base text-[#251D2B]/75 mt-1">
-        Blow into your mic or tap the cake to blow out the candles
+      <p id="cakeStatusText" class="text-sm sm:text-base font-bold italic text-[#251D2B]/75 mt-1">
+        "Some people leave footprints; you leave wildflower gardens wherever you walk"
       </p>
     </div>
 
     <!-- Interactive 3D Cake Stage -->
-    <div class="cake-stage-3d relative z-10 flex-1 min-h-0 w-full max-w-[1080px] mx-auto flex flex-col items-center justify-center gap-4">
+    <div
+      class="cake-stage-3d relative z-10 flex-1 min-h-0 w-full max-w-[1080px] mx-auto flex flex-col items-center justify-center gap-4">
       <button id="cakeInteractiveBtn" type="button" aria-label="Tap to blow out the birthday candles"
         class="cake-tilt-3d group relative flex flex-col items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#633347] rounded-3xl p-4 transition active:scale-95">
-        <svg class="w-[210px] sm:w-[250px] h-auto drop-shadow-[0_18px_30px_rgba(37,29,43,0.16)]" viewBox="0 0 260 220" fill="none" aria-hidden="true">
+        <svg class="w-[210px] sm:w-[250px] h-auto drop-shadow-[0_18px_30px_rgba(37,29,43,0.16)]" viewBox="0 0 260 220"
+          fill="none" aria-hidden="true">
           <defs>
             <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.7" />
@@ -122,11 +125,13 @@
 
           <!-- Top Tier -->
           <rect x="66" y="84" width="128" height="44" rx="14" fill="#FFFAF1" stroke="#633347" stroke-width="2" />
-          <path d="M66 96 Q82 110 98 96 Q114 110 130 96 Q146 110 162 96 Q178 110 194 96" stroke="#EDB2C6" stroke-width="6" stroke-linecap="round" fill="none" />
+          <path d="M66 96 Q82 110 98 96 Q114 110 130 96 Q146 110 162 96 Q178 110 194 96" stroke="#EDB2C6"
+            stroke-width="6" stroke-linecap="round" fill="none" />
 
           <!-- Bottom Tier -->
           <rect x="44" y="124" width="172" height="56" rx="16" fill="#EFD9DC" stroke="#633347" stroke-width="2" />
-          <path d="M44 138 Q65 154 86 138 Q107 154 128 138 Q149 154 170 138 Q191 154 216 138" stroke="#FFFAF1" stroke-width="6" stroke-linecap="round" fill="none" />
+          <path d="M44 138 Q65 154 86 138 Q107 154 128 138 Q149 154 170 138 Q191 154 216 138" stroke="#FFFAF1"
+            stroke-width="6" stroke-linecap="round" fill="none" />
           <circle cx="86" cy="162" r="4.5" fill="#633347" />
           <circle cx="130" cy="162" r="4.5" fill="#633347" />
           <circle cx="174" cy="162" r="4.5" fill="#633347" />
@@ -138,7 +143,8 @@
       </button>
 
       <!-- Live Mic Breath Meter -->
-      <div id="micBlowMeterWrap" class="hidden w-48 h-2 rounded-full bg-[#EFD9DC] border border-[rgba(37,29,43,0.14)] overflow-hidden">
+      <div id="micBlowMeterWrap"
+        class="hidden w-48 h-2 rounded-full bg-[#EFD9DC] border border-[rgba(37,29,43,0.14)] overflow-hidden">
         <div id="micBlowMeterBar" class="h-full bg-[#633347] transition-all duration-75" style="width: 0%"></div>
       </div>
 
@@ -172,7 +178,8 @@
 
     <a href="#sec-ribbon" aria-label="Next: Birthday Hero" title="Next: Birthday Hero"
       class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 5v14M5 12l7 7 7-7" />
       </svg>
     </a>
@@ -184,13 +191,13 @@
     <!-- Centered Editorial Typography -->
     <div class="max-w-[1080px] mx-auto w-full z-20 flex flex-col items-center text-center">
       <div class="max-w-2xl mx-auto">
-        <h2 class="font-editorial text-[clamp(2.5rem,9vw,4.5rem)] font-bold tracking-tight leading-[1.05] text-[#251D2B]">
+        <h2
+          class="font-editorial text-[clamp(2.5rem,9vw,4.5rem)] font-bold tracking-tight leading-[1.05] text-[#251D2B]">
           Happy Birthday<br />
           <span id="heroRecipientName" class="text-[#633347] italic">Bestie</span>
         </h2>
-        <p class="mt-3 text-base sm:text-lg text-[#251D2B]/80 leading-relaxed max-w-lg mx-auto">
-          Images curve in from one edge, flatten out at the centre, then fade away — tap any photo to open it full
-          screen!
+        <p class="mt-3 text-base sm:text-lg font-bold italic text-[#251D2B]/80 leading-relaxed max-w-lg mx-auto">
+          "Here’s to Churni, whose warmth turns ordinary days into cherished memories—happy birthday!"
         </p>
       </div>
     </div>
@@ -205,13 +212,15 @@
     <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
       <a href="#sec-cake" aria-label="Previous: Birthday Cake" title="Previous: Birthday Cake"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </a>
       <a href="#sec-board" aria-label="Next: Wish Wall" title="Next: Wish Wall"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
       </a>
@@ -226,20 +235,23 @@
       <svg width="22" height="20" viewBox="0 0 64 56" fill="none" aria-hidden="true">
         <path d="M31 28 C18 8, 2 10, 6 26 C8 34, 20 33, 31 30 Z" fill="#fde68a" stroke="#e3af35" stroke-width="2" />
         <path d="M31 30 C18 33, 8 44, 16 50 C23 54, 29 42, 31 32 Z" fill="#e3af35" opacity="0.95" />
-        <path d="M33 28 C46 8, 62 10, 58 26 C56 34, 44 33, 33 30 Z" fill="#fde68a" stroke="#e3af35"
-          stroke-width="2" />
+        <path d="M33 28 C46 8, 62 10, 58 26 C56 34, 44 33, 33 30 Z" fill="#fde68a" stroke="#e3af35" stroke-width="2" />
         <path d="M33 30 C46 33, 56 44, 48 50 C41 54, 35 42, 33 32 Z" fill="#e3af35" opacity="0.95" />
         <rect x="30.5" y="18" width="3" height="22" rx="1.5" fill="#fafafa" />
       </svg>
     </button>
 
-    <div class="max-w-[1080px] mx-auto w-full z-20 pb-2 px-4 sm:px-8 md:px-14 flex flex-col items-center text-center pointer-events-none">
+    <div
+      class="max-w-[1080px] mx-auto w-full z-20 pb-2 px-4 sm:px-8 md:px-14 flex flex-col items-center text-center pointer-events-none">
       <div class="max-w-2xl mx-auto">
-        <h1 class="font-editorial text-[clamp(2rem,5.5vw,3.15rem)] font-bold uppercase tracking-[0.08em] text-[#633347] leading-tight">WISH WALL</h1>
+        <h1
+          class="font-editorial text-[clamp(2rem,5.5vw,3.15rem)] font-bold uppercase tracking-[0.08em] text-[#633347] leading-tight">
+          WISH WALL</h1>
         <h3 class="text-base sm:text-lg font-semibold tracking-wide text-[#251D2B] mt-1">
           Partner-in-Crime Board
         </h3>
-        <p class="text-sm sm:text-base text-[#251D2B]/75 mt-1">Drag any Polaroid • Tap to view • Catch a butterfly 🦋
+        <p class="text-sm sm:text-base font-bold italic text-[#251D2B]/75 mt-1">
+          "Here’s to another trip around the sun for the girl who carries light wherever she goes"
         </p>
       </div>
     </div>
@@ -265,7 +277,8 @@
           <span>🦋</span>
           <span>Wish Wall</span>
         </div>
-        <h4 id="customWishModalTitle" class="font-editorial text-xl sm:text-2xl font-bold text-[#251D2B]">Add a Birthday Wish</h4>
+        <h4 id="customWishModalTitle" class="font-editorial text-xl sm:text-2xl font-bold text-[#251D2B]">Add a Birthday
+          Wish</h4>
         <p class="text-sm text-[#251D2B]/75 mt-1">Your wish spawns a butterfly on the board for everyone to catch.
         </p>
 
@@ -302,13 +315,15 @@
     <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
       <a href="#sec-ribbon" aria-label="Previous: Birthday Hero" title="Previous: Birthday Hero"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </a>
       <a href="#sec-stellar" aria-label="Next: 3D Stellar Gallery" title="Next: 3D Stellar Gallery"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
       </a>
@@ -323,14 +338,11 @@
 
     <!-- Header -->
     <div class="relative z-10 text-center max-w-2xl mx-auto pointer-events-none select-none">
-      <p class="text-xs font-bold tracking-[0.26em] uppercase text-[#633347] mb-1.5">
-        Stellar Orbit
-      </p>
       <h2 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#251D2B]">
         3D Stellar Card Gallery
       </h2>
-      <p class="text-sm sm:text-base text-[#251D2B]/75 mt-2">
-        Drag to rotate 360° • Scroll or pinch to zoom • Tap any orbiting card to inspect
+      <p class="text-sm sm:text-base font-bold italic text-[#251D2B]/75 mt-2">
+        "Proof that the best things in life are people, not places"
       </p>
     </div>
 
@@ -361,13 +373,15 @@
     <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
       <a href="#sec-board" aria-label="Previous: Wish Wall" title="Previous: Wish Wall"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </a>
       <a href="#sec-scrapbook" aria-label="Next: Friendship Scrapbook" title="Next: Friendship Scrapbook"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
       </a>
@@ -386,8 +400,7 @@
       <!-- Top Bar -->
       <div class="jsc-top">
         <div class="jsc-group">
-          <button id="journalSpreadViewBtn" type="button" class="jsc-chip" aria-pressed="true"
-            aria-label="Spread view">
+          <button id="journalSpreadViewBtn" type="button" class="jsc-chip" aria-pressed="true" aria-label="Spread view">
             <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -407,6 +420,9 @@
 
         <div class="jsc-head">
           <h2 id="journalTitle" class="jsc-title">Friendship Journal</h2>
+          <p class="text-xs sm:text-sm font-bold italic text-[#251D2B]/75 mt-1">
+            "We’re just lucky enough to be part of your story."
+          </p>
           <div class="jsc-meta">
             <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               viewBox="0 0 24 24" aria-hidden="true">
@@ -486,13 +502,15 @@
       <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
         <a href="#sec-stellar" aria-label="Previous: 3D Stellar Gallery" title="Previous: 3D Stellar Gallery"
           class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>
         </a>
         <a href="#sec-space" aria-label="Next: A Universe of Friendship" title="Next: A Universe of Friendship"
           class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12l7 7 7-7" />
           </svg>
         </a>
@@ -532,18 +550,22 @@
     </div>
 
     <!-- Centered Header -->
-    <div class="pointer-events-none relative z-20 max-w-3xl mx-auto w-full flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20">
-      <span class="text-xs uppercase tracking-[0.24em] text-[#633347] font-bold">Dither Helix</span>
-      <h3 class="font-editorial text-[clamp(1.65rem,4vw,2.5rem)] font-bold tracking-tight text-[#251D2B]">A Universe of Friendship</h3>
-      <p class="text-sm sm:text-base text-[#251D2B]/75 mt-1">Drag up/down or use ↑/↓ keys • Click any card to bring it forward
+    <div
+      class="pointer-events-none relative z-20 max-w-3xl mx-auto w-full flex flex-col items-center text-center px-5 sm:px-8 pt-16 sm:pt-20">
+      <h3 class="font-editorial text-[clamp(1.65rem,4vw,2.5rem)] font-bold tracking-tight text-[#251D2B]">A Universe of
+        Friendship</h3>
+      <p class="text-sm sm:text-base font-bold italic text-[#251D2B]/75 mt-1">
+        "Some people are passing seasons; you are the permanent spring that makes everything around her bloom"
       </p>
     </div>
 
     <!-- Bottom-Left Active Memory Title + Bottom-Right Counter & Next Section -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-20 sm:bottom-16 z-20 max-w-[1080px] mx-auto px-5 sm:px-8 flex items-end justify-between gap-4">
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-20 sm:bottom-16 z-20 max-w-[1080px] mx-auto px-5 sm:px-8 flex items-end justify-between gap-4">
       <div>
         <p class="text-[11px] uppercase tracking-[0.22em] text-[#633347] font-bold mb-1">Now in Focus</p>
-        <p id="ditherHelixTitle" class="font-editorial text-2xl sm:text-3xl font-bold leading-none tracking-tight text-[#251D2B]">
+        <p id="ditherHelixTitle"
+          class="font-editorial text-2xl sm:text-3xl font-bold leading-none tracking-tight text-[#251D2B]">
           Partner in Crime
         </p>
       </div>
@@ -559,13 +581,15 @@
     <div class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
       <a href="#sec-scrapbook" aria-label="Previous: Friendship Scrapbook" title="Previous: Friendship Scrapbook"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </a>
       <a href="#sec-iphone" aria-label="Next: Final Birthday Wish" title="Next: Final Birthday Wish"
         class="w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(37,29,43,0.16)] hover:border-[#633347] shadow-[0_4px_14px_rgba(37,29,43,0.12)] active:scale-95 flex items-center justify-center transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
       </a>
@@ -577,8 +601,10 @@
     class="relative w-full h-[100dvh] max-h-[100dvh] iphone-backdrop text-[#FFFAF1] flex flex-col items-center justify-between pt-6 sm:pt-10 pb-20 px-4 overflow-hidden">
     <div class="text-center text-[#FFFAF1] mb-3 sm:mb-4 max-w-xl mx-auto shrink-0">
       <span class="text-[11px] uppercase tracking-[0.25em] text-[#EDB2C6] font-bold">One Last Thing...</span>
-      <h3 class="font-editorial text-[clamp(1.45rem,4.2vw,2.35rem)] font-bold mt-0.5 text-[#FFFAF1]">Bestie Wishes &amp; Live Chat</h3>
-      <p class="text-xs sm:text-sm text-[#FFFAF1]/85 mt-1 px-2">Tap the notification inside the iPhone to unlock the hype
+      <h3 class="font-editorial text-[clamp(1.45rem,4.2vw,2.35rem)] font-bold mt-0.5 text-[#FFFAF1]">Bestie Wishes &amp;
+        Live Chat</h3>
+      <p class="text-xs sm:text-sm text-[#FFFAF1]/85 mt-1 px-2">Tap the notification inside the iPhone to unlock the
+        hype
         thread and drop your birthday wish!</p>
     </div>
 
@@ -749,7 +775,8 @@
 
     <a href="#sec-cake" aria-label="Back to Top" title="Back to Top"
       class="absolute bottom-5 right-4 sm:bottom-6 sm:right-8 z-20 w-9 h-9 rounded-full bg-[#FFFAF1] hover:bg-[#633347] text-[#633347] hover:text-[#FFFAF1] border border-[rgba(255,250,241,0.2)] hover:border-[#633347] shadow-[0_4px_14px_rgba(0,0,0,0.25)] active:scale-95 flex items-center justify-center transition">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </a>
@@ -862,7 +889,8 @@ Now go make the biggest wish—this year is officially yours! 🙌🥳</textarea
           </button>
         </div>
 
-        <div class="relative flex items-center justify-center overflow-hidden rounded-xl bg-[#09090b] border border-white/[0.08]">
+        <div
+          class="relative flex items-center justify-center overflow-hidden rounded-xl bg-[#09090b] border border-white/[0.08]">
           <canvas id="wishWallShaderCanvas" class="block rounded-xl cursor-pointer"></canvas>
           <img id="wishWallLightboxFallbackImg" src="" alt="Wish Wall Memory"
             class="hidden max-h-[58dvh] max-w-[84vw] sm:max-w-[520px] w-auto object-contain rounded-xl" />
@@ -892,7 +920,8 @@ Now go make the biggest wish—this year is officially yours! 🙌🥳</textarea
           </form>
         </div>
 
-        <p class="text-[11px] text-[#a1a1aa] mt-1.5 text-center">Move pointer for liquid ripple • Swipe or use ← → keys</p>
+        <p class="text-[11px] text-[#a1a1aa] mt-1.5 text-center">Move pointer for liquid ripple • Swipe or use ← → keys
+        </p>
       </div>
 
       <button id="nextWishWallLightbox" type="button" aria-label="Next memory"
@@ -976,9 +1005,10 @@ Now go make the biggest wish—this year is officially yours! 🙌🥳</textarea
         </button>
 
         <div class="relative w-full aspect-[4/5] bg-[#09090b] overflow-hidden">
-          <img id="stellarModalImg" src="" alt="Stellar memory"
-            class="w-full h-full object-cover" />
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101013] via-transparent to-transparent opacity-80"></div>
+          <img id="stellarModalImg" src="" alt="Stellar memory" class="w-full h-full object-cover" />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101013] via-transparent to-transparent opacity-80">
+          </div>
         </div>
 
         <div class="p-4 sm:p-5 bg-[#101013] space-y-2.5">
@@ -1021,18 +1051,21 @@ Now go make the biggest wish—this year is officially yours! 🙌🥳</textarea
         </div>
       </div>
 
-      <p class="text-[11px] text-[#a1a1aa] mt-3 text-center">Move pointer to tilt • Press Esc or tap outside to close</p>
+      <p class="text-[11px] text-[#a1a1aa] mt-3 text-center">Move pointer to tilt • Press Esc or tap outside to close
+      </p>
     </div>
   </div>
 
   <!-- ==================== JOURNAL SPREAD EDITOR MODAL ==================== -->
   <div id="journalEditModal"
     class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="relative w-full max-w-md rounded-2xl bg-[#FFFAF1] text-[#251D2B] border border-[rgba(37,29,43,0.18)] shadow-2xl overflow-hidden">
+    <div
+      class="relative w-full max-w-md rounded-2xl bg-[#FFFAF1] text-[#251D2B] border border-[rgba(37,29,43,0.18)] shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-[rgba(37,29,43,0.12)] bg-[#F7F0E5]">
         <div>
           <p class="text-[10px] uppercase tracking-[0.2em] text-[#633347] font-bold">Bestie's Journal</p>
-          <h3 id="journalEditModalHeading" class="font-editorial text-lg font-bold text-[#251D2B]">Edit Journal Page</h3>
+          <h3 id="journalEditModalHeading" class="font-editorial text-lg font-bold text-[#251D2B]">Edit Journal Page
+          </h3>
         </div>
         <button id="closeJournalEditBtn" type="button" aria-label="Close journal editor"
           class="min-w-[40px] min-h-[40px] rounded-full bg-[#FFFAF1] hover:bg-[#EFD9DC] border border-[rgba(37,29,43,0.16)] text-[#251D2B] text-base font-bold flex items-center justify-center transition cursor-pointer">
