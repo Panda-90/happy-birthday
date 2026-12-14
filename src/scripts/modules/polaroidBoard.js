@@ -146,6 +146,84 @@ function stepWishWallLightbox(delta) {
   renderWishWallLightboxSlide();
 }
 
+function clampNum(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function getMinButterflyDistance(candidate, placed) {
+  let minD = Infinity;
+  for (const p of placed) {
+    const d = Math.hypot((candidate.x - p.x) * 0.9, candidate.y - p.y);
+    if (d < minD) minD = d;
+  }
+  return minD;
+}
+
+function resolveButterflyPositions(butterflies) {
+  const MIN_DIST = 14;
+  const placed = [];
+
+  return butterflies.map((b) => {
+    const baseX = clampNum(Number(b.x) || 50, 8, 86);
+    const baseY = clampNum(Number(b.y) || 50, 10, 82);
+
+    if (placed.length === 0 || getMinButterflyDistance({ x: baseX, y: baseY }, placed) >= MIN_DIST) {
+      placed.push({ x: baseX, y: baseY });
+      return { ...b, x: baseX, y: baseY };
+    }
+
+    let best = { x: baseX, y: baseY };
+    let bestMinD = getMinButterflyDistance(best, placed);
+
+    // Search outward in a spiral for the nearest non-overlapping spot
+    for (let radius = 6; radius <= 70; radius += 5) {
+      let foundSpot = false;
+      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 6) {
+        const cx = clampNum(Math.round(baseX + Math.cos(angle) * radius), 8, 86);
+        const cy = clampNum(Math.round(baseY + Math.sin(angle) * radius), 10, 82);
+        const minD = getMinButterflyDistance({ x: cx, y: cy }, placed);
+        if (minD >= MIN_DIST) {
+          best = { x: cx, y: cy };
+          bestMinD = minD;
+          foundSpot = true;
+          break;
+        }
+        if (minD > bestMinD) {
+          bestMinD = minD;
+          best = { x: cx, y: cy };
+        }
+      }
+      if (foundSpot) break;
+    }
+
+    placed.push(best);
+    return { ...b, x: best.x, y: best.y };
+  });
+}
+
+function pickFreeButterflyPosition(existingList) {
+  const MIN_DIST = 14;
+  let best = {
+    x: Math.round(12 + Math.random() * 70),
+    y: Math.round(14 + Math.random() * 62)
+  };
+  let bestMinD = getMinButterflyDistance(best, existingList);
+
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const candidate = {
+      x: Math.round(10 + Math.random() * 74),
+      y: Math.round(12 + Math.random() * 66)
+    };
+    const minD = getMinButterflyDistance(candidate, existingList);
+    if (minD >= MIN_DIST) return candidate;
+    if (minD > bestMinD) {
+      bestMinD = minD;
+      best = candidate;
+    }
+  }
+  return best;
+}
+
 function clampButterflyTooltip(node) {
   if (!node || !polaroidBoardArea) return;
   const tooltip = node.querySelector(".butterfly-tooltip");
@@ -365,7 +443,7 @@ export function buildPolaroidBoard() {
     return true;
   });
 
-  const allButterflies = [...PRESET_BUTTERFLIES, ...mergedCustom];
+  const allButterflies = resolveButterflyPositions([...PRESET_BUTTERFLIES, ...mergedCustom]);
   allButterflies.forEach((b) => {
     polaroidBoardArea.appendChild(createButterflyNode(b));
   });
@@ -406,13 +484,15 @@ function renderCustomButterfliesOnly() {
   if (!polaroidBoardArea) return;
   polaroidBoardArea.querySelectorAll(".butterfly-node").forEach((el) => el.remove());
   pinnedButterflyNode = null;
-  [...PRESET_BUTTERFLIES, ...getMergedCustomButterflies()].forEach((b) => {
+  const resolved = resolveButterflyPositions([...PRESET_BUTTERFLIES, ...getMergedCustomButterflies()]);
+  resolved.forEach((b) => {
     const node = createButterflyNode(b);
+    polaroidBoardArea.appendChild(node);
     if (pinnedButterflyId && node.dataset.wishId === pinnedButterflyId) {
       node.classList.add("is-open");
+      clampButterflyTooltip(node);
       pinnedButterflyNode = node;
     }
-    polaroidBoardArea.appendChild(node);
   });
 }
 
@@ -703,11 +783,13 @@ export function initPolaroidBoard() {
 
     const sender = wishSenderInput?.value.trim() || "Bestie";
     const clientId = `custom-${Date.now()}`;
+    const existing = loadCustomWishes();
+    const pos = pickFreeButterflyPosition([...PRESET_BUTTERFLIES, ...getMergedCustomButterflies(), ...existing]);
     const newButterfly = {
       id: clientId,
       clientId,
-      x: Math.round(14 + Math.random() * 64),
-      y: Math.round(16 + Math.random() * 50),
+      x: pos.x,
+      y: pos.y,
       color1: "#EDB2C6",
       color2: "#633347",
       delay: `${(Math.random() * 2.5).toFixed(2)}s`,
@@ -717,7 +799,6 @@ export function initPolaroidBoard() {
       isCustom: true
     };
 
-    const existing = loadCustomWishes();
     saveCustomWishes([...existing, newButterfly]);
 
     const node = createButterflyNode(newButterfly);
