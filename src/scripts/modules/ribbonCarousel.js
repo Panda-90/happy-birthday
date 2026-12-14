@@ -13,8 +13,8 @@ const CYLINDER_CAPTIONS = [
   "Bestie Forever 💫"
 ];
 
-/* ── Tilted Grid Hero (16-slice curved inside-cylinder band) ── */
-const SLICES = 16;
+/* ── Tilted Grid Hero (8-slice curved inside-cylinder band) ── */
+const SLICES = 8;
 const CAMERA = 1.6;
 const MAX_WIDTH = 55;
 
@@ -76,7 +76,11 @@ function getCylinderItems() {
 function preloadGalleryImages() {
   getCylinderItems().forEach((item) => {
     const pre = new Image();
+    pre.decoding = "async";
     pre.src = item.img;
+    if (typeof pre.decode === "function") {
+      pre.decode().catch(() => {});
+    }
   });
 }
 
@@ -211,6 +215,8 @@ function renderTiltedGridBand(layout) {
       img.src = item.img;
       img.alt = k === 0 ? escapeHtml(item.caption) : "";
       img.draggable = false;
+      img.decoding = "async";
+      img.loading = "eager";
       img.className = "absolute top-0 max-w-none object-cover";
       img.style.left = u(-k * share);
       img.style.width = u(aspectRatio);
@@ -311,6 +317,16 @@ export function initRibbonCarousel() {
       renderTiltedGridBand(next);
     });
     resizeObserver.observe(cylinderViewport);
+  }
+
+  if (cylinderViewport && cylinderTrack && typeof IntersectionObserver !== "undefined") {
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        cylinderTrack.classList.toggle("offscreen-paused", !entry.isIntersecting);
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(cylinderViewport);
   }
 
   document.getElementById("closeBigLightboxBtn")?.addEventListener("click", closeBigScreenLightbox);
